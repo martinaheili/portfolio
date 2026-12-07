@@ -35,7 +35,8 @@ document.querySelectorAll("[data-set-lang]").forEach((link) => {
     // arriba de las letras: caja del texto + (alto de la fuente - alto real de las letras)
     const cs = getComputedStyle(word);
     ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const m = ctx.measureText(word.textContent);
+    // altura de la "t" (sin contar la tilde de la "á", que sube más)
+    const m = ctx.measureText(word.textContent.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
     const range = document.createRange();
     range.selectNodeContents(word);
     const box = range.getClientRects()[0];
