@@ -142,34 +142,3 @@ if (isDesktop && rightCol) {
   });
 })();
 
-// ==========================
-// AUDIO MOOD — PLAY / PAUSE
-// ==========================
-(() => {
-  const wrapper = document.querySelector('.project-audio');
-  if (!wrapper) return;
-
-  const btn = wrapper.querySelector('.audio-play');
-  const audio = wrapper.querySelector('audio');
-  const icon = btn.querySelector('i');
-
-  btn.addEventListener('click', () => {
-    if (audio.paused) {
-      audio.play();
-      btn.classList.add('playing');
-      icon.classList.remove('bi-play-fill');
-      icon.classList.add('bi-pause-fill');
-    } else {
-      audio.pause();
-      btn.classList.remove('playing');
-      icon.classList.remove('bi-pause-fill');
-      icon.classList.add('bi-play-fill');
-    }
-  });
-
-  audio.addEventListener('ended', () => {
-    btn.classList.remove('playing');
-    icon.classList.remove('bi-pause-fill');
-    icon.classList.add('bi-play-fill');
-  });
-})();

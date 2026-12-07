@@ -222,8 +222,6 @@
   .next-project i { font-size: 1.2rem; }
   .project-nav { padding-bottom: 7rem; }
   .project-nav i { font-size: 1.2rem; }
-  .project-audio .audio-note { font-size: 1.2rem; }
-  .project-audio .audio-play { font-size: 1.2rem; padding: 15px 12px;}
   .proto-link { font-size: 1.2rem; }
 }
 
@@ -233,8 +231,6 @@
     .next-project i { font-size: 1rem; }
     .project-nav { padding-bottom: 4.8rem; }
     .project-nav i { font-size: 1rem; }
-    .project-audio .audio-note { font-size: 1rem; }
-    .project-audio .audio-play { font-size: 1rem; padding: 12px 10px;}
     .proto-link { font-size: 1rem; }
 }
 
@@ -266,8 +262,6 @@
   .right-gallery { padding-top: 0; }
   .scramble-text { font-size: 0.9rem; }
   .project-tags { font-size: 0.9rem;  }
-  .project-audio .audio-note { font-size: 0.9rem; }
-  .project-audio .audio-play { font-size: 0.9rem; padding: 8px 10px;}
   .project-detail p:not(.project-tags) { font-size: 0.9rem;  }
   .project-nav i { font-size: 0.9rem;  }
   .next-project i { font-size: 0.9rem;  }
