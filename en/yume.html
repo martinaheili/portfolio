@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yume / mrtna.</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Martina Heili, Graphic Designer">
+  <meta property="og:url" content="https://martinaheili.github.io/portfolio/en/yume.html">
+  <meta property="og:image" content="https://martinaheili.github.io/portfolio/media/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="es" href="https://martinaheili.github.io/portfolio/yume.html">
+  <link rel="alternate" hreflang="en" href="https://martinaheili.github.io/portfolio/en/yume.html">
+  <link rel="alternate" hreflang="x-default" href="https://martinaheili.github.io/portfolio/yume.html">
+  <script>
+    // Idioma: preferencia guardada (botón ES/EN) o, si no hay, la del navegador
+    (function () {
+      var page = location.pathname.split("/").pop() || "index.html";
+      var isEn = document.documentElement.lang === "en";
+      var l = localStorage.getItem("user-lang");
+      if (!l) {
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "es";
+        l = nav.toLowerCase().indexOf("es") === 0 ? "es" : "en";
+      }
+      if (l === "en" && !isEn) location.replace("en/" + page + location.search + location.hash);
+      if (l === "es" && isEn) location.replace("../" + page + location.search + location.hash);
+    })();
+  </script>
+  <script>
+    (function () {
+      var t = localStorage.getItem("user-theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preload" href="../fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style_inverted.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../media/favicon.svg">
+
+</head>
+<body>
+
+  <span class="lang-switch"><a href="../yume.html" data-set-lang="es" lang="es">ES</a><span aria-hidden="true">/</span><a href="yume.html" data-set-lang="en" lang="en" aria-current="true">EN</a></span>
+
+<div class="container inverted">
+
+  <!-- Logo solo para móviles -->
+  <a href="index.html">
+    <img class="project-mobile-logo" src="../media/logo.svg" alt="Logo Martina">
+  </a>
+
+  <!-- Columna izquierda -->
+  <div class="column left-text">
+    <section class="project-detail" data-project="yume">
+      <h2>
+        <span class="scramble-text">Yume - Dream Journaling App</span>
+      </h2>
+      <p class="project-tags">UX/UI - Branding - Campaigns - AI</p>
+
+      <p class="project-desc">
+        Yume is the project that wraps up my graphic design studies. A dream journaling app developed from start to finish as my final degree project: research, concept, brand identity, product design and communication strategy. <br><br>
+        The starting point is a simple observation: dreams disappear. Not because they don't matter, but because nobody has done anything to hold on to them. Most apps on the market respond with automatic interpretations, generic symbolism or aesthetics closer to a horoscope than to what dreaming actually feels like. Yume proposes the opposite. <br><br>
+        It doesn't interpret. It helps you record, come back and observe, with enough time for something to make sense. Artificial intelligence is part of that idea: it doesn't analyse the user or draw conclusions, it asks questions and suggests connections, accompanying the process without steering it. <br><br>
+        There's research behind every decision. User interviews, market analysis, a conceptual framework built on the contemporary psychology of dreaming so as not to fall into the same clichés as the rest of the sector. The visual system, the tone, the way the app behaves: it all comes back to that foundation. <br><br>
+        Yume doesn't promise answers. It offers a place to keep them until they arrive.
+      </p>
+
+      <p class="project-desc">
+        <a href="https://www.figma.com/proto/F7WnHx15RFzBpo9gBl2c1L/TFG---Yume?node-id=229-1470&viewport=751%2C634%2C0.23&t=qq9h35TK3WhI5UCC-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=229%3A1470&page-id=229%3A736" target="_blank" rel="noopener" class="proto-link">→ View the app prototype</a><br>
+        <a href="https://www.figma.com/proto/F7WnHx15RFzBpo9gBl2c1L/TFG---Yume?node-id=901-5871&viewport=244%2C-21%2C0.04&t=4EHv632noLCx3GS0-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=901%3A5871&page-id=882%3A3030" target="_blank" rel="noopener" class="proto-link">→ View the landing page prototype</a>
+      </p>
+    </section>
+
+    <!-- BOTÓN SIGUIENTE PROYECTO -->
+    <div class="next-project">
+      <a href="permanent-smile.html" class="scramble-link">
+        <span class="scramble-text">Permanent Smile</span>
+        <i class="icon icon-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="separator"></div>
+
+  <!-- Columna derecha: galería -->
+  <div class="column right-gallery">
+    <div class="project-gallery">
+      <div class="video-wrapper">
+        <iframe src="https://player.vimeo.com/video/1185454699?autoplay=1&muted=1&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <img width="2000" height="1500" src="../media/yume/splashscreen.webp" alt="Splashscreen Yume">
+      <img width="2000" height="1334" src="../media/yume/appicon.webp" alt="App Icon Yume">
+      <div class="video-wrapper">
+        <iframe loading="lazy" src="https://player.vimeo.com/video/1197729844?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <img loading="lazy" decoding="async" width="2000" height="1883" src="../media/yume/iphone1.webp" alt="Yume iPhone 1">
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="../media/yume/iphones.webp" alt="Yume iPhones">
+      <img loading="lazy" decoding="async" width="1501" height="2000" src="../media/yume/macbook.webp" alt="Yume Macbook">
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="../media/yume/Laptop.webp" alt="Yume Laptop">
+      <img loading="lazy" decoding="async" width="2000" height="1500" src="../media/yume/Bus.webp" alt="Yume Bus">
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="../media/yume/parking.webp" alt="Yume Parking">
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="../media/yume/yume4.webp" alt="Yume 4">
+      <img loading="lazy" decoding="async" width="1869" height="1869" src="../media/yume/Tarjeta.webp" alt="Yume card">
+      <img loading="lazy" decoding="async" width="1964" height="1964" src="../media/yume/postales.webp" alt="Yume postcards">
+      <img loading="lazy" decoding="async" width="1984" height="1506" src="../media/yume/mask.webp" alt="Yume Mask">
+      <img loading="lazy" decoding="async" width="1654" height="2000" src="../media/yume/woman.webp" alt="Yume Woman">
+      <div class="video-wrapper">
+        <iframe loading="lazy" src="https://player.vimeo.com/video/1193391996?autoplay=1&muted=1&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Cursor personalizado -->
+<div class="cursor">
+  <svg width="60" height="60">
+    <circle cx="30" cy="30" r="10" stroke="black" stroke-width="1" fill="white"></circle>
+  </svg>
+</div>
+
+<!-- Footer flotante -->
+<div class="fixed-bar">
+  <nav class="nav-links">
+    <a href="index.html" class="nav-logo-link">
+      <img class="nav-logo" alt="Martina logo">
+    </a>
+    <div class="nav-items">
+      <a href="index.html" class="nav-link"><span>ABOUT ME</span></a>
+      <a href="contact.html" class="nav-link"><span>CONTACT</span></a>
+      <button class="theme-toggle" aria-label="Toggle theme">
+        <i class="icon icon-moon" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- Modal imágenes -->
+<div class="image-modal">
+  <span class="close-modal"><i class="icon icon-close" aria-hidden="true"></i></span>
+  <span class="arrow left"><i class="icon icon-chevron-left" aria-hidden="true"></i></span>
+  <img src="" alt="Enlarged image">
+  <span class="arrow right"><i class="icon icon-chevron-right" aria-hidden="true"></i></span>
+</div>
+
+  <div class="page-transition-overlay">
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+  </div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script src="../js/page-transitions.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/navbar_inverted.js"></script>
+<script src="../js/theme.js"></script>
+<script src="../js/gallery_image.js"></script>
+<script src="../js/lang.js"></script>
+</body>
+</html>

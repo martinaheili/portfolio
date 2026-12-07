@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>(drift) / mrtna.</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Martina Heili, Graphic Designer">
+  <meta property="og:url" content="https://martinaheili.github.io/portfolio/en/drift.html">
+  <meta property="og:image" content="https://martinaheili.github.io/portfolio/media/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="es" href="https://martinaheili.github.io/portfolio/drift.html">
+  <link rel="alternate" hreflang="en" href="https://martinaheili.github.io/portfolio/en/drift.html">
+  <link rel="alternate" hreflang="x-default" href="https://martinaheili.github.io/portfolio/drift.html">
+  <script>
+    // Idioma: preferencia guardada (botón ES/EN) o, si no hay, la del navegador
+    (function () {
+      var page = location.pathname.split("/").pop() || "index.html";
+      var isEn = document.documentElement.lang === "en";
+      var l = localStorage.getItem("user-lang");
+      if (!l) {
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "es";
+        l = nav.toLowerCase().indexOf("es") === 0 ? "es" : "en";
+      }
+      if (l === "en" && !isEn) location.replace("en/" + page + location.search + location.hash);
+      if (l === "es" && isEn) location.replace("../" + page + location.search + location.hash);
+    })();
+  </script>
+  <script>
+    (function () {
+      var t = localStorage.getItem("user-theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preload" href="../fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style_inverted.css">
+
+    <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../media/favicon.svg">  
+
+</head>
+<body>
+
+  <span class="lang-switch"><a href="../drift.html" data-set-lang="es" lang="es">ES</a><span aria-hidden="true">/</span><a href="drift.html" data-set-lang="en" lang="en" aria-current="true">EN</a></span>
+
+<div class="container inverted">
+
+    <!-- Logo solo para móviles -->
+  <a href="index.html">
+    <img class="project-mobile-logo" src="../media/logo.svg" alt="Logo Martina">
+  </a>
+
+  <!-- Columna izquierda -->
+  <div class="column left-text">
+    <section class="project-detail" data-project="drift">
+      <h2>
+        <span class="scramble-text">(drift) — packaging</span>
+      </h2>
+      <p class="project-tags">Branding — Packaging</p>
+
+      <p class="project-desc">
+        (drift) is a hard seltzer designed for a generation that wants more than just a drink: it wants an experience.
+      </p>
+
+      <p class="project-desc">
+        Made for people who value aesthetics, music and experimentation, (drift) takes its cue from underground culture and from those who find beauty in the unexpected.
+      </p>
+
+      <p class="project-desc">
+        With unexpected flavour combinations and a minimal yet disruptive identity, (drift) doesn't follow the traditional rules, it invites you to let go. It's a drink for those who enjoy the sensory, the conceptual and the carefully designed.
+      </p>
+
+    </section>
+
+    <!-- BOTONES PROYECTO ANTERIOR / SIGUIENTE -->
+    <div class="project-nav">
+    <a href="dosis.html" class="scramble-link prev-project">
+        <i class="icon icon-arrow-left" aria-hidden="true"></i>
+        <span class="scramble-text">Dosis</span>
+    </a>
+
+    <a href="trap.html" class="scramble-link next-projectt">
+        <span class="scramble-text">BSAS Trap</span>
+        <i class="icon icon-arrow-right" aria-hidden="true"></i>
+    </a>
+    </div>
+  </div>
+
+  <div class="separator"></div>
+
+  <!-- Columna derecha: galería de imágenes Drift -->
+  <div class="column right-gallery">
+    <div class="project-gallery">
+      <img width="1334" height="2000" src="../media/drift/drift8.webp" alt="Drift packaging 4">
+      <img width="2000" height="1334" src="../media/drift/drift6.webp" alt="Drift packaging 2">
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="../media/drift/drift7.webp" alt="Drift packaging 3">
+      <img loading="lazy" decoding="async" width="853" height="1280" src="../media/drift/drift9.webp" alt="Drift packaging 4">   
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="../media/drift/drift12.webp" alt="Drift packaging 4">                                              
+      <img loading="lazy" decoding="async" width="2000" height="1335" src="../media/drift/drift10.webp" alt="Drift packaging 4"> 
+      <img loading="lazy" decoding="async" width="2000" height="1335" src="../media/drift/drift11.webp" alt="Drift packaging 4"> 
+    </div>
+  </div>
+</div>
+
+  <!-- Cursor personalizado -->
+  <div class="cursor">
+    <svg width="60" height="60">
+      <circle cx="30" cy="30" r="10" stroke="black" stroke-width="1" fill="white"></circle>
+    </svg>
+  </div>
+
+  <!-- Footer flotante -->
+  <div class="fixed-bar">
+    <nav class="nav-links">
+      
+      <a href="index.html" class="nav-logo-link">
+        <img class="nav-logo" alt="Martina logo">
+      </a>
+
+      <div class="nav-items">
+        <a href="index.html" class="nav-link"><span>ABOUT ME</span></a>
+        <a href="contact.html" class="nav-link"><span>CONTACT</span></a>
+          <!-- Toggle dark / light -->
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <i class="icon icon-moon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+<!-- MODAL VISOR DE IMÁGENES -->
+<div class="image-modal">
+  <span class="close-modal"><i class="icon icon-close" aria-hidden="true"></i></span>
+  <span class="arrow left"><i class="icon icon-chevron-left" aria-hidden="true"></i></span>
+  <img src="" alt="Enlarged image">
+  <span class="arrow right"><i class="icon icon-chevron-right" aria-hidden="true"></i></span>
+</div>
+
+  <div class="page-transition-overlay">
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+  </div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script src="../js/page-transitions.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/navbar_inverted.js"></script>
+<script src="../js/theme.js"></script>
+<script src="../js/gallery_image.js"></script>
+<script src="../js/lang.js"></script>
+</body>
+</html>

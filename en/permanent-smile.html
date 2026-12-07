@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>permanent smile / mrtna.</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Martina Heili, Graphic Designer">
+  <meta property="og:url" content="https://martinaheili.github.io/portfolio/en/permanent-smile.html">
+  <meta property="og:image" content="https://martinaheili.github.io/portfolio/media/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="es" href="https://martinaheili.github.io/portfolio/permanent-smile.html">
+  <link rel="alternate" hreflang="en" href="https://martinaheili.github.io/portfolio/en/permanent-smile.html">
+  <link rel="alternate" hreflang="x-default" href="https://martinaheili.github.io/portfolio/permanent-smile.html">
+  <script>
+    // Idioma: preferencia guardada (botón ES/EN) o, si no hay, la del navegador
+    (function () {
+      var page = location.pathname.split("/").pop() || "index.html";
+      var isEn = document.documentElement.lang === "en";
+      var l = localStorage.getItem("user-lang");
+      if (!l) {
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "es";
+        l = nav.toLowerCase().indexOf("es") === 0 ? "es" : "en";
+      }
+      if (l === "en" && !isEn) location.replace("en/" + page + location.search + location.hash);
+      if (l === "es" && isEn) location.replace("../" + page + location.search + location.hash);
+    })();
+  </script>
+  <script>
+    (function () {
+      var t = localStorage.getItem("user-theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preload" href="../fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style_inverted.css">
+
+    <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../media/favicon.svg">
+
+</head>
+<body>
+
+  <span class="lang-switch"><a href="../permanent-smile.html" data-set-lang="es" lang="es">ES</a><span aria-hidden="true">/</span><a href="permanent-smile.html" data-set-lang="en" lang="en" aria-current="true">EN</a></span>
+
+<div class="container inverted">
+
+    <!-- Logo solo para móviles -->
+  <a href="index.html">
+    <img class="project-mobile-logo" src="../media/logo.svg" alt="Logo Martina">
+  </a>
+
+  <!-- Columna izquierda -->
+  <div class="column left-text">
+    <section class="project-detail" data-project="permanent-smile">
+      <h2>
+        <span class="scramble-text">Permanent Smile — exhibition</span>
+      </h2>
+      <p class="project-tags">Branding — Editorial — Campaigns</p>
+      <p class="project-desc">
+        Yue Minjun is one of the most renowned contemporary artists in China. He works in oil and watercolour, and is also an acclaimed sculptor and printmaker.
+      </p>
+      <p class="project-desc">
+        So I decided to design a fictional exhibition of his work, imagined in Madrid, Spain.
+      </p>
+      <p class="project-desc">
+        Under the title “Permanent Smile”, the show sets out to bring Yue Minjun's striking visual universe to a wider audience.
+      </p>
+    </section>
+
+    <!-- BOTONES PROYECTO ANTERIOR / SIGUIENTE -->
+    <div class="project-nav">
+      <a href="yume.html" class="scramble-link prev-project">
+        <i class="icon icon-arrow-left" aria-hidden="true"></i>
+        <span class="scramble-text">Yume</span>
+      </a>
+
+      <a href="dosis.html" class="scramble-link">
+        <span class="scramble-text">dosis</span>
+        <i class="icon icon-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="separator"></div>
+
+  <!-- Columna derecha: fotos (antes izquierda) -->
+  <div class="column right-gallery">
+    <div class="project-gallery">
+      <img width="936" height="850" src="../media/chinito/Posters.webp" alt="Posters gif">
+      <img width="1280" height="765" src="../media/chinito/envelope.webp" alt="Envelope">
+      <img loading="lazy" decoding="async" width="1120" height="1000" src="../media/chinito/Brochure.webp" alt="Brochure">
+      <img loading="lazy" decoding="async" width="2000" height="1358" src="../media/chinito/catalogue.webp" alt="Catalogue">
+      <img loading="lazy" decoding="async" width="864" height="626" src="../media/chinito/catalogue_anim.webp" alt="Catalogue gif">
+      <img loading="lazy" decoding="async" width="2000" height="1328" src="../media/chinito/ticket.webp" alt="Ticket">
+      <img loading="lazy" decoding="async" width="2000" height="1500" src="../media/chinito/banner.webp" alt="Banners">
+      <img loading="lazy" decoding="async" width="2000" height="1286" src="../media/chinito/billboard.webp" alt="Billboard">
+    </div>
+  </div>
+</div>
+
+  <!-- Cursor personalizado -->
+  <div class="cursor">
+    <svg width="60" height="60">
+      <circle cx="30" cy="30" r="10" stroke="black" stroke-width="1" fill="white"></circle>
+    </svg>
+  </div>
+
+  <!-- Footer flotante -->
+  <div class="fixed-bar">
+    <nav class="nav-links">
+      
+      <a href="index.html" class="nav-logo-link">
+        <img class="nav-logo" alt="Martina logo">
+      </a>
+
+      <div class="nav-items">
+        <a href="index.html" class="nav-link"><span>ABOUT ME</span></a>
+        <a href="contact.html" class="nav-link"><span>CONTACT</span></a>
+          <!-- Toggle dark / light -->
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <i class="icon icon-moon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+<!-- MODAL VISOR DE IMÁGENES -->
+<div class="image-modal">
+  <span class="close-modal"><i class="icon icon-close" aria-hidden="true"></i></span>
+  <span class="arrow left"><i class="icon icon-chevron-left" aria-hidden="true"></i></span>
+  <img src="" alt="Enlarged image">
+  <span class="arrow right"><i class="icon icon-chevron-right" aria-hidden="true"></i></span>
+</div>
+
+  <div class="page-transition-overlay">
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+  </div>
+
+  <!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script src="../js/page-transitions.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/navbar_inverted.js"></script>
+<script src="../js/theme.js"></script>
+<script src="../js/gallery_image.js"></script>
+<script src="../js/lang.js"></script>
+</body>
+</html>

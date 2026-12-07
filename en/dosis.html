@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dosis / mrtna.</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Martina Heili, Graphic Designer">
+  <meta property="og:url" content="https://martinaheili.github.io/portfolio/en/dosis.html">
+  <meta property="og:image" content="https://martinaheili.github.io/portfolio/media/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="es" href="https://martinaheili.github.io/portfolio/dosis.html">
+  <link rel="alternate" hreflang="en" href="https://martinaheili.github.io/portfolio/en/dosis.html">
+  <link rel="alternate" hreflang="x-default" href="https://martinaheili.github.io/portfolio/dosis.html">
+  <script>
+    // Idioma: preferencia guardada (botón ES/EN) o, si no hay, la del navegador
+    (function () {
+      var page = location.pathname.split("/").pop() || "index.html";
+      var isEn = document.documentElement.lang === "en";
+      var l = localStorage.getItem("user-lang");
+      if (!l) {
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "es";
+        l = nav.toLowerCase().indexOf("es") === 0 ? "es" : "en";
+      }
+      if (l === "en" && !isEn) location.replace("en/" + page + location.search + location.hash);
+      if (l === "es" && isEn) location.replace("../" + page + location.search + location.hash);
+    })();
+  </script>
+  <script>
+    (function () {
+      var t = localStorage.getItem("user-theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preload" href="../fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style_inverted.css">
+
+    <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../media/favicon.svg">
+
+</head>
+<body>
+
+  <span class="lang-switch"><a href="../dosis.html" data-set-lang="es" lang="es">ES</a><span aria-hidden="true">/</span><a href="dosis.html" data-set-lang="en" lang="en" aria-current="true">EN</a></span>
+
+<div class="container inverted">
+
+  <!-- Logo solo para móviles -->
+  <a href="index.html">
+    <img class="project-mobile-logo" src="../media/logo.svg" alt="Logo Martina">
+  </a>
+
+  <!-- Columna izquierda -->
+  <div class="column left-text">
+
+    <section class="project-detail" data-project="dosis">
+      <h2>
+        <span class="scramble-text">dosis</span>
+      </h2>
+
+      <p class="project-tags">Editorial — Packaging</p>
+
+      <p class="project-desc">
+        An editorial portrait of the mind.<br><br>
+        Mental health needs to be talked about, understood and felt. dosis was born as a limited editorial series that uses design and visual storytelling to translate what words, so often, can't quite explain.
+      </p>
+
+      <p class="project-desc">
+        It isn't meant to be a clinical manual, but an exercise in empathy. Each issue turns a disorder into a tangible experience, inviting the reader to take an active part in the journey. Every month, a new piece, a new story and a different perspective, always with respect, without romanticising or caricaturing the complexity of the human mind.
+      </p>
+
+      <p class="project-desc">
+        The first edition tackles three disorders through specific editorial devices.
+      </p>
+
+      <p class="project-desc">
+        <br>
+        <strong>Diogenes syndrome / "Just in case"</strong><br><br>
+        This piece makes you go through the disorder step by step. From an apparent normality at the start, the reader moves towards mess, hoarding and confinement. The chaos grows page by page, slowly but inevitably, creating a feeling of spatial suffocation.<br><br>
+        Format: 260 × 210 mm landscape, Japanese binding.
+      </p>
+
+      <p class="project-desc">
+        <br>
+        <strong>OCD / Obsessive-compulsive disorder</strong><br><br>
+        The piece doesn't just explain OCD: it invites you to experience it. Through instructions, repetitions and small rituals, the reader stops being an observer and becomes an active part of the disorder.<br><br>
+        Format: A4 folder with loose sheets.
+      </p>
+
+      <p class="project-desc">
+        <br>
+        <strong>Bipolar disorder / "one same place"</strong><br><br>
+        The publication is split into three sections representing different states of the disorder. The pages, cut horizontally, allow free combinations, so readers can layer and move through the states at their own pace, building a non-linear experience.<br><br>
+        Format: 100 × 210 mm, spiral binding.
+      </p>
+
+    </section>
+
+    <!-- BOTONES PROYECTO ANTERIOR / SIGUIENTE -->
+    <div class="project-nav">
+        <a href="permanent-smile.html" class="scramble-link prev-project">
+            <i class="icon icon-arrow-left" aria-hidden="true"></i>
+            <span class="scramble-text">Permanent Smile</span>
+        </a>
+
+      <a href="drift.html" class="scramble-link">
+        <span class="scramble-text">(drift)</span>
+        <i class="icon icon-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="separator"></div>
+
+  <!-- Columna derecha: galería -->
+  <div class="column right-gallery">
+    <div class="project-gallery">
+      <img width="1613" height="907" src="../media/dosis/3piezas.webp" alt="3 dosis pieces">
+      <img width="1007" height="567" src="../media/dosis/Diogenes.webp" alt="Diogenes">
+      <img loading="lazy" decoding="async" width="1280" height="720" src="../media/dosis/diogenes_desplegado.webp" alt="Diogenes unfolded">
+      <img loading="lazy" decoding="async" width="967" height="544" src="../media/dosis/Toc2.webp" alt="Toc 2">
+      <img loading="lazy" decoding="async" width="907" height="510" src="../media/dosis/Toc.webp" alt="Toc 1">
+      <img loading="lazy" decoding="async" width="1056" height="594" src="../media/dosis/bipolaridad.webp" alt="Bipolar">
+      <img loading="lazy" decoding="async" width="1280" height="720" src="../media/dosis/bipolaridad_desplegado.webp" alt="Bipolar unfolded">
+      <img loading="lazy" decoding="async" width="960" height="540" src="../media/dosis/empaque.webp" alt="dosis packaging">
+    </div>
+  </div>
+
+</div>
+
+<!-- Cursor personalizado -->
+<div class="cursor">
+  <svg width="60" height="60">
+    <circle cx="30" cy="30" r="10" stroke="black" stroke-width="1" fill="white"></circle>
+  </svg>
+</div>
+
+<!-- Footer flotante -->
+<div class="fixed-bar">
+  <nav class="nav-links">
+    <a href="index.html" class="nav-logo-link">
+      <img class="nav-logo" alt="Martina logo">
+    </a>
+
+    <div class="nav-items">
+      <a href="index.html" class="nav-link"><span>ABOUT ME</span></a>
+      <a href="contact.html" class="nav-link"><span>CONTACT</span></a>
+      <button class="theme-toggle" aria-label="Toggle theme">
+        <i class="icon icon-moon" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- Modal imágenes -->
+<div class="image-modal">
+  <span class="close-modal"><i class="icon icon-close" aria-hidden="true"></i></span>
+  <span class="arrow left"><i class="icon icon-chevron-left" aria-hidden="true"></i></span>
+  <img src="" alt="Enlarged image">
+  <span class="arrow right"><i class="icon icon-chevron-right" aria-hidden="true"></i></span>
+</div>
+
+  <div class="page-transition-overlay">
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+  </div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script src="../js/page-transitions.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/navbar_inverted.js"></script>
+<script src="../js/theme.js"></script>
+<script src="../js/gallery_image.js"></script>
+
+<script src="../js/lang.js"></script>
+</body>
+</html>

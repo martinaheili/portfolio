@@ -82,15 +82,24 @@ interact('.editable-wrapper')
 // MANEJO DE FORMULARIOS (Desktop y Móvil)
 // ============================================
 
+// Textos según el idioma de la página (las páginas en inglés están en /en/)
+const IS_EN = document.documentElement.lang === 'en';
+const BASE = IS_EN ? '../' : '';
+const TXT = IS_EN
+  ? { thanks: 'Thank you so much for your message!', sub: "We're officially in touch ;)", ok: 'Success',
+      error: 'Something went wrong, please try again.', network: 'Network error, please try again.' }
+  : { thanks: '¡Muchas gracias por tu mensaje!', sub: 'Ya estamos en contacto ;)', ok: 'Éxito',
+      error: 'Ocurrió un error, intenta nuevamente.', network: 'Ocurrió un error de red, intenta nuevamente.' };
+
 // Función para mostrar el mensaje de éxito en la columna derecha (desktop)
 function showSuccessMessage() {
   const rightCol = document.querySelector('.column.right');
   if (rightCol) {
     rightCol.innerHTML = `
       <div class="contact-success">
-        <img src="media/sticker.webp" class="success-sticker" alt="Éxito">
-        <p class="success-text">¡Muchas gracias por tu mensaje!</p>
-        <p class="success-subtext">Ya estamos en contacto ;)</p>
+        <img src="${BASE}media/sticker.webp" class="success-sticker" alt="${TXT.ok}">
+        <p class="success-text">${TXT.thanks}</p>
+        <p class="success-subtext">${TXT.sub}</p>
       </div>
     `;
   }
@@ -102,9 +111,9 @@ function showMobileSuccessMessage() {
   if (mobileFormWrapper) {
     mobileFormWrapper.innerHTML = `
       <div class="contact-success">
-        <img src="media/sticker.webp" class="success-sticker" alt="Éxito">
-        <p class="success-text">¡Muchas gracias por tu mensaje!</p>
-        <p class="success-subtext">Ya estamos en contacto ;)</p>
+        <img src="${BASE}media/sticker.webp" class="success-sticker" alt="${TXT.ok}">
+        <p class="success-text">${TXT.thanks}</p>
+        <p class="success-subtext">${TXT.sub}</p>
       </div>
     `;
   }
@@ -129,10 +138,10 @@ async function submitForm(form, isMobile = false) {
         showSuccessMessage();
       }
     } else {
-      alert('Ocurrió un error, intenta nuevamente.');
+      alert(TXT.error);
     }
   } catch (error) {
-    alert('Ocurrió un error de red, intenta nuevamente.');
+    alert(TXT.network);
   }
 }
 

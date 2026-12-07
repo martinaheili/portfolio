@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mrtna.</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Martina Heili, Graphic Designer">
+  <meta property="og:url" content="https://martinaheili.github.io/portfolio/en/index.html">
+  <meta property="og:image" content="https://martinaheili.github.io/portfolio/media/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="es" href="https://martinaheili.github.io/portfolio/index.html">
+  <link rel="alternate" hreflang="en" href="https://martinaheili.github.io/portfolio/en/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://martinaheili.github.io/portfolio/index.html">
+  <script>
+    // Idioma: preferencia guardada (botón ES/EN) o, si no hay, la del navegador
+    (function () {
+      var page = location.pathname.split("/").pop() || "index.html";
+      var isEn = document.documentElement.lang === "en";
+      var l = localStorage.getItem("user-lang");
+      if (!l) {
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "es";
+        l = nav.toLowerCase().indexOf("es") === 0 ? "es" : "en";
+      }
+      if (l === "en" && !isEn) location.replace("en/" + page + location.search + location.hash);
+      if (l === "es" && isEn) location.replace("../" + page + location.search + location.hash);
+    })();
+  </script>
+  <script>
+    (function () {
+      var t = localStorage.getItem("user-theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preload" href="../fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../media/favicon.svg">
+
+</head>
+<body>
+
+  <span class="lang-switch"><a href="../index.html" data-set-lang="es" lang="es">ES</a><span aria-hidden="true">/</span><a href="index.html" data-set-lang="en" lang="en" aria-current="true">EN</a></span>
+    
+  <!-- LOGO GLOBAL (fuera de columnas) -->
+  <img class="logo" alt="Logo">
+
+  <div id="top"></div>
+
+  <div class="container">
+    <!-- Columna izquierda -->
+    <div class="column left">
+
+      <header class="navbar">
+        <div class="logo-placeholder"></div>
+      </header>
+
+      <!-- Sección de palabras flotantes -->
+      <section class="floating-words">
+        <div class="words-container">
+          <span>EDITORIAL</span>
+          <span>CAMPAIGNS</span>
+          <span>BRANDING</span>
+          <span>PACKAGING</span>
+          <span>BASED IN MADRID</span>
+          <span>DOG LOVER</span>
+          <span>UX/UI</span>
+          <span>AI CURIOUS</span>
+        </div>
+      </section>
+
+      <div class="content">
+        <h2>Projects</h2>
+        <!-- Sección de Proyectos -->
+
+        <!-- yume -->
+        <section class="projects">
+          <a href="#"
+            class="project-link project-medium project-rotate-left"
+            data-project="yume">
+            <img width="1361" height="1925" src="../media/yume/yume1.webp" alt="Yume 1">
+          </a>
+          <a href="#"
+            class="project-link project-medium"
+            data-project="yume">
+            <img width="1271" height="2000" src="../media/yume/yume2.webp" alt="Yume 2">
+          </a>
+          <a href="#"
+            class="project-link project-large"
+            data-project="yume">
+            <img class="yume-logo" src="../media/yume/logo_yume_dark.svg" alt="Yume logo">
+          </a>
+          <a href="#"
+            class="project-link project-extralarge project-rotate-right"
+            data-project="yume">
+            <img width="1540" height="1524" src="../media/yume/yume3.webp" alt="Yume 3" loading="lazy">
+          </a>
+          <a href="#"
+            class="project-link project-extralarge"
+            data-project="yume">
+            <img width="2000" height="1334" src="../media/yume/yume4.webp" alt="Yume 4" loading="lazy">
+          </a>
+
+        <!-- chinito -->
+          <a href="#"
+            class="project-link project-medium"
+            data-project="permanent-smile">
+            <img width="517" height="640" src="../media/chinito/chinito1.webp" alt="Permanent Smile" loading="lazy">
+          </a>
+          <a href="#"
+             class="project-link project-medium"
+             data-project="permanent-smile">
+            <img width="640" height="431" src="../media/chinito/chinito2.webp" alt="Project 1" loading="lazy">
+          </a>
+          <a href="#"
+             class="project-link project-large project-rotate-right"
+             data-project="permanent-smile">
+            <img width="640" height="637" src="../media/chinito/chinito3.webp" alt="Project 1" loading="lazy">
+          </a>
+          <a href="#"
+          class="project-link project-extralarge"
+          data-project="permanent-smile">
+            <img width="640" height="571" src="../media/chinito/chinito4.webp" alt="Project 1" loading="lazy">
+          </a>
+          <a href="#" class="project-link project-medium" data-project="permanent-smile">
+            <img width="2000" height="1419" src="../media/chinito/chinito5.webp" alt="Project 1" loading="lazy">
+          </a>
+          <a href="#" class="project-link project-medium" data-project="permanent-smile">
+            <img width="2000" height="1419" src="../media/chinito/chinito6.webp" alt="Project 1" loading="lazy">
+          </a>
+
+        <!-- dosis -->
+          <a href="#"
+            class="project-link project-large"
+            data-project="dosis">
+            <img src="../media/dosis/dosis1.svg" alt="Dosis 1" loading="lazy">
+          </a>
+
+          <a href="#"
+            class="project-link project-large project-rotate-left"
+            data-project="dosis">
+            <img width="506" height="640" src="../media/dosis/dosis2.webp" alt="Dosis 2" loading="lazy">
+          </a>
+
+          <a href="#"
+            class="project-link project-small"
+            data-project="dosis">
+            <img width="547" height="600" src="../media/dosis/dosis4.webp" alt="Dosis 4" loading="lazy">
+          </a>
+
+          <a href="#"
+            class="project-link project-extralarge project-rotate-right"
+            data-project="dosis">
+            <img width="640" height="474" src="../media/dosis/dosis3.webp" alt="Dosis 3" loading="lazy">
+          </a>
+
+
+          <a href="#"
+            class="project-link project-medium project-rotate-left"
+            data-project="dosis">
+            <img width="1280" height="905" src="../media/dosis/dosis5.webp" alt="Dosis 5" loading="lazy">
+          </a>
+
+          <a href="#"
+            class="project-link project-medium project-rotate-right"
+            data-project="dosis">
+            <img width="635" height="640" src="../media/dosis/dosis6.webp" alt="Dosis 6" loading="lazy">
+          </a>
+
+
+        <!-- drift -->
+
+          <a href="#"
+             class="project-link project-large"
+             data-project="drift">
+            <img width="2000" height="1079" src="../media/drift/drift1.webp" alt="Project 2" loading="lazy">
+          </a>
+          <a href="#"
+             class="project-link project-medium project-rotate-left"
+             data-project="drift">
+            <img width="1414" height="2000" src="../media/drift/drift2.webp" alt="Project 2" loading="lazy">
+          </a>
+          <a href="#"
+             class="project-link project-medium"
+             data-project="drift">
+            <img width="1414" height="2000" src="../media/drift/drift3.webp" alt="Project 2" loading="lazy">
+          </a>
+          <a href="#"
+             class="project-link project-extralarge" data-project="drift">
+            <img width="1280" height="1019" src="../media/drift/drift4.webp" alt="Project 2" loading="lazy">
+          </a>
+
+
+        <!-- trap -->
+
+          <a href="#" class="project-link project-medium" data-project="trap">
+            <img width="640" height="441" src="../media/trap/trap1.webp" alt="Project 3" loading="lazy">
+          </a>
+          <a href="#" class="project-link project-medium project-rotate-left" data-project="trap">
+            <img width="457" height="640" src="../media/trap/trap2.webp" alt="Project 3" loading="lazy">
+          </a>
+          <a href="#" class="project-link project-large project-rotate-left" data-project="trap">
+            <img width="640" height="604" src="../media/trap/trap4.webp" alt="Project 3" loading="lazy">
+          </a>
+          <a href="#" class="project-link project-small project-rotate-right" data-project="trap">
+            <img width="1584" height="501" src="../media/trap/trap3.webp" alt="Project 3" loading="lazy">
+          </a>
+
+        
+
+        </section>
+
+        <div class="spacer"></div>
+
+      </div>
+
+    </div>
+
+    <div class="separator"></div>
+
+<!-- Columna derecha: Sobre mí -->
+      <div class="column right">
+
+        <button class="close-panel" type="button" aria-label="Close panel">
+          <i class="icon icon-close" aria-hidden="true"></i>
+        </button>
+
+        <section class="about-block">
+          <p>Martina Heili
+          <br>25 years old
+          <br>Madrid
+          </p>
+          
+          <p>Graphic Designer</p>
+        </section>
+        
+        <hr>
+
+        <section class="about-block">
+          <p>
+          Hi, I'm Martina, and we've reached that famous part of the text where I have to say nice things about myself...
+          <br><br>
+          I like design that starts from scratch: the research, the process, getting to a solution I can defend and argue for, not so much the kind that just wants to look pretty. What draws me in is that every project is a different problem, or the same problem with a different solution. No two are alike, and that's exactly what I'm looking for.
+          <br><br>
+          And if I still haven't convinced you, keep in mind there's a little one at home who needs to eat. Yes, I'm talking about Lilo, my dog, who's waiting for you on the contact page ;)
+          </p>
+        </section>
+
+        <hr>
+
+        <section class="about-block">
+          <h3>Experience</h3>
+
+            <div class="fake-input">
+              <input 
+                type="text" 
+                placeholder="Your studio/agency here"
+                aria-label="Studio name"
+              />
+              <a href="contact.html" class="fake-confirm">
+                Confirm
+              </a>
+            </div>
+
+          <p>
+            Graphic Designer, Lejan Brand<br>
+            <span>Design and production of graphic pieces for every brand touchpoint: packaging, events, digital ads, print and more. Anything the brand puts out goes through design.</span><br>
+            Jun. 2026 – Present
+          </p>
+
+          <p>
+            Junior Designer, NTT DATA<br>
+            <span>Joined as an intern, with junior-level responsibility and autonomy the whole way through. Design for an in-house marketing and advertising agency (Tangity)</span><br>
+            Sept. 2024 – Mar. 2026
+          </p>
+
+          <p>
+            Graphic Design Intern, Qisu Brand<br>
+            <span>Design and content creation for social media, ads, web design and photo retouching</span><br>
+            Sept. 2022 – Nov. 2022
+          </p>
+
+          <p>
+            Graphic Design Intern, LEADERS Influence Marketing<br>
+            <span>Design and content creation for social media</span><br>
+            Nov. 2021 – Feb. 2022
+          </p>
+        </section>
+
+        <hr>
+
+        <section class="about-block">
+          <h3>Education</h3>
+
+          <p>
+            BA in Graphic Design — LCI Barcelona & UDIT, Madrid<br>
+            2020 – June 2026
+          </p>
+
+          <p>
+            Newton College, Lima (Peru)<br>
+            Bilingual school
+          </p>
+        </section>
+
+        <hr>
+
+        <section class="about-block">
+          <h3>Tools</h3>
+
+          <p>Adobe Suite (Photoshop, Illustrator, InDesign, Premiere Pro, After Effects)</p>
+          <p>Figma</p>
+          <p>Midjourney</p>
+          <p>HTML, CSS and JS</p>
+          <p>Claude Code</p>
+          <p>PowerPoint and Keynote</p>
+
+        </section>
+
+        <hr>        
+
+        <section class="about-block">
+          <h3>Languages</h3>
+
+          <p>Spanish (native)</p>
+          <p>English (advanced)</p>
+        </section>
+
+        <section class="about-block copyright-note">
+          <p>© 2026 Martina Heili.<br>Website built with HTML, CSS and JS.</p>
+        </section>
+
+
+        <!-- PROJECT DETAIL — YUME -->
+        <section class="project-detail" data-project="yume" hidden>
+
+          <a href="yume.html"
+            class="project-expand"
+            aria-label="View project full screen"
+            title="View full screen">
+            <i class="icon icon-maximize" aria-hidden="true"></i>
+          </a>
+
+
+          <h2>
+            <a href="yume.html" class="project-title">
+              <span class="scramble-text">Yume - Dream Journaling App</span>
+            </a>
+          </h2>
+
+          <p class="project-tags">
+            UX/UI - Branding - Campaigns - AI
+          </p>
+
+          <p class="project-desc">
+        Yume is the project that wraps up my graphic design studies. A dream journaling app developed from start to finish as my final degree project: research, concept, brand identity, product design and communication strategy. <br><br>
+        The starting point is a simple observation: dreams disappear. Not because they don't matter, but because nobody has done anything to hold on to them. Most apps on the market respond with automatic interpretations, generic symbolism or aesthetics closer to a horoscope than to what dreaming actually feels like. Yume proposes the opposite. <br><br>
+        It doesn't interpret. It helps you record, come back and observe, with enough time for something to make sense. Artificial intelligence is part of that idea: it doesn't analyse the user or draw conclusions, it asks questions and suggests connections, accompanying the process without steering it. <br><br>
+        There's research behind every decision. User interviews, market analysis, a conceptual framework built on the contemporary psychology of dreaming so as not to fall into the same clichés as the rest of the sector. The visual system, the tone, the way the app behaves: it all comes back to that foundation. <br><br>
+        Yume doesn't promise answers. It offers a place to keep them until they arrive.
+          </p>
+
+          <p class="project-desc">
+            <a href="https://www.figma.com/proto/F7WnHx15RFzBpo9gBl2c1L/TFG---Yume?node-id=229-1470&viewport=751%2C634%2C0.23&t=qq9h35TK3WhI5UCC-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=229%3A1470&page-id=229%3A736" target="_blank" rel="noopener" class="proto-link">→ View the app prototype</a><br>
+            <a href="https://www.figma.com/proto/F7WnHx15RFzBpo9gBl2c1L/TFG---Yume?node-id=901-5871&viewport=244%2C-21%2C0.04&t=4EHv632noLCx3GS0-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=901%3A5871&page-id=882%3A3030" target="_blank" rel="noopener" class="proto-link">→ View the landing page prototype</a>
+          </p>
+
+          <div class="project-gallery">
+              <div class="video-wrapper">
+                <iframe data-src="https://player.vimeo.com/video/1185454699?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <img width="2000" height="1500" src="../media/yume/splashscreen.webp" alt="Splashscreen Yume" loading="lazy">
+              <img width="2000" height="1334" src="../media/yume/appicon.webp" alt="App Icon Yume" loading="lazy">
+              <div class="video-wrapper">
+                <iframe data-src="https://player.vimeo.com/video/1197729844?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <img width="2000" height="1883" src="../media/yume/iphone1.webp" alt="Yume iPhone 1" loading="lazy">
+              <img width="2000" height="1334" src="../media/yume/iphones.webp" alt="Yume iPhones" loading="lazy">
+              <img width="1501" height="2000" src="../media/yume/macbook.webp" alt="Yume Macbook" loading="lazy">
+              <img width="2000" height="1334" src="../media/yume/Laptop.webp" alt="Yume Laptop" loading="lazy">
+              <img width="2000" height="1500" src="../media/yume/Bus.webp" alt="Yume Bus" loading="lazy">
+              <img width="2000" height="1334" src="../media/yume/parking.webp" alt="Yume Parking" loading="lazy">
+              <img width="2000" height="1334" src="../media/yume/yume4.webp" alt="Yume 4" loading="lazy">
+              <img width="1869" height="1869" src="../media/yume/Tarjeta.webp" alt="Yume card" loading="lazy">
+              <img width="1964" height="1964" src="../media/yume/postales.webp" alt="Yume postcards" loading="lazy">
+              <img width="1984" height="1506" src="../media/yume/mask.webp" alt="Yume Mask" loading="lazy">
+              <img width="1654" height="2000" src="../media/yume/woman.webp" alt="Yume Woman" loading="lazy">
+              <div class="video-wrapper">
+                <iframe data-src="https://player.vimeo.com/video/1193391996?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+          </div>
+
+        </section>
+
+
+        <!-- PROJECT DETAIL (hidden by default) -->
+        <section class="project-detail" data-project="permanent-smile" hidden>
+
+          <a href="permanent-smile.html"
+            class="project-expand"
+            aria-label="View project full screen"
+            title="View full screen">
+            <i class="icon icon-maximize" aria-hidden="true"></i>
+          </a>
+
+
+          <h2>
+            <a href="permanent-smile.html" class="project-title">
+              <span class="scramble-text">permanent smile — exhibition</span>
+            </a>
+          </h2>
+
+          <p class="project-tags">
+            Branding — Editorial — Campaigns
+          </p>
+
+          <p class="project-desc">
+            Yue Minjun is one of the most renowned contemporary artists in China.
+            He works in oil and watercolour, and is also an acclaimed sculptor and printmaker.
+            Outside China, however, his work is still relatively unknown.
+          </p>
+
+          <p class="project-desc">
+            So I decided to design a fictional exhibition of his work, imagined in Madrid, Spain.
+          </p>
+
+          <p class="project-desc">
+            Under the title “Permanent Smile”, the show sets out to bring Yue Minjun's striking visual universe to a wider audience.
+          </p>
+
+
+
+          <div class="project-gallery">
+            <img width="936" height="850" src="../media/chinito/Posters.webp" alt="Posters gif" loading="lazy">
+            <img width="1280" height="765" src="../media/chinito/envelope.webp" alt="Envelope" loading="lazy">
+            <img width="1120" height="1000" src="../media/chinito/Brochure.webp" alt="Brochure" loading="lazy">
+            <img width="2000" height="1358" src="../media/chinito/catalogue.webp" alt="Catalogue" loading="lazy">
+            <img width="864" height="626" src="../media/chinito/catalogue_anim.webp" alt="Catalogue gif" loading="lazy">
+            <img width="2000" height="1328" src="../media/chinito/ticket.webp" alt="Ticket" loading="lazy">
+            <img width="2000" height="1500" src="../media/chinito/banner.webp" alt="Banners" loading="lazy">
+            <img width="2000" height="1286" src="../media/chinito/billboard.webp" alt="Billboard" loading="lazy">
+          </div>
+
+        </section>
+
+
+        <!-- PROJECT DETAIL — DOSIS -->
+        <section class="project-detail" data-project="dosis" hidden>
+
+          <a href="dosis.html"
+            class="project-expand"
+            aria-label="View project full screen"
+            title="View full screen">
+            <i class="icon icon-maximize" aria-hidden="true"></i>
+          </a>
+
+
+          <h2>
+            <a href="dosis.html" class="project-title">
+              <span class="scramble-text">dosis</span>
+            </a>
+          </h2>
+
+          <p class="project-tags">
+            Editorial — Packaging
+          </p>
+
+          <p class="project-desc">
+            An editorial portrait of the mind.<br><br>
+            Mental health needs to be talked about, understood and felt. dosis was born as a limited editorial series that uses design and visual storytelling to translate what words, so often, can't quite explain.
+          </p>
+
+          <p class="project-desc">
+            It isn't meant to be a clinical manual, but an exercise in empathy. Each issue turns a disorder into a tangible experience, inviting the reader to take an active part in the journey. Every month, a new piece, a new story and a different perspective, always with respect, without romanticising or caricaturing the complexity of the human mind.
+          </p>
+
+          <div class="project-gallery">
+            <img width="1613" height="907" src="../media/dosis/3piezas.webp" alt="3 dosis pieces" loading="lazy">
+          </div>
+
+          <p class="project-desc">
+            <br><br>
+            The first edition tackles three disorders through specific editorial devices.
+          </p>
+
+          <p class="project-desc">
+            <strong>Diogenes syndrome / "Just in case"</strong><br><br>
+            This piece makes you go through the disorder step by step. From an apparent normality at the start, the reader moves towards mess, hoarding and confinement. The chaos grows page by page, slowly but inevitably, creating a feeling of spatial suffocation.<br><br>
+            Format: 260 × 210 mm landscape, Japanese binding.
+            <br><br>
+          </p>
+
+          <div class="project-gallery">
+            <img width="1007" height="567" src="../media/dosis/Diogenes.webp" alt="Diogenes" loading="lazy">
+            <img width="1280" height="720" src="../media/dosis/diogenes_desplegado.webp" alt="Diogenes unfolded" loading="lazy">
+          </div>
+
+          <p class="project-desc">
+            <br><br>            
+            <strong>OCD / Obsessive-compulsive disorder</strong><br><br>
+            The piece doesn't just explain OCD: it invites you to experience it. Through instructions, repetitions and small rituals, the reader stops being an observer and becomes an active part of the disorder.<br><br>
+            Format: A4 folder with loose sheets.
+            <br><br>
+          </p>
+
+          <div class="project-gallery">
+            <img width="967" height="544" src="../media/dosis/Toc2.webp" alt="Toc 2" loading="lazy">
+            <img width="907" height="510" src="../media/dosis/Toc.webp" alt="Toc 1" loading="lazy">
+          </div>
+
+          <p class="project-desc">
+            <br><br>              
+            <strong>Bipolar disorder / "one same place"</strong><br><br>
+            The publication is split into three sections representing different states of the disorder. The pages, cut horizontally, allow free combinations, so readers can layer and move through the states at their own pace, building a non-linear experience.<br><br>
+            Format: 100 × 210 mm, spiral binding.
+            <br><br>
+          </p>
+
+          <div class="project-gallery">
+            <img width="1056" height="594" src="../media/dosis/bipolaridad.webp" alt="Bipolar" loading="lazy">
+            <img width="1280" height="720" src="../media/dosis/bipolaridad_desplegado.webp" alt="Bipolar unfolded" loading="lazy">
+            <img width="960" height="540" src="../media/dosis/empaque.webp" alt="dosis packaging" loading="lazy">
+          </div>
+
+        </section>
+
+
+        <!-- PROJECT DETAIL — DRIFT -->
+        <section class="project-detail" data-project="drift" hidden>
+
+          <a href="drift.html"
+            class="project-expand"
+            aria-label="View project full screen"
+            title="View full screen">
+            <i class="icon icon-maximize" aria-hidden="true"></i>
+          </a>
+
+
+          <h2>
+            <a href="drift.html" class="project-title">
+              <span class="scramble-text">(drift) — packaging</span>
+            </a>
+          </h2>
+
+          <p class="project-tags">
+            Branding — Packaging
+          </p>
+
+          <p class="project-desc">
+            (drift) is a hard seltzer designed for a generation that wants more than just a drink: it wants an experience.
+          </p>
+
+          <p class="project-desc">
+            Made for people who value aesthetics, music and experimentation, (drift) takes its cue from underground culture and from those who find beauty in the unexpected.
+          </p>
+
+          <p class="project-desc">
+            With unexpected flavour combinations and a minimal yet disruptive identity, (drift) doesn't follow the traditional rules, it invites you to let go. It's a drink for those who enjoy the sensory, the conceptual and the carefully designed.
+          </p>
+
+          <div class="project-gallery">
+            <img width="1334" height="2000" src="../media/drift/drift8.webp" alt="Drift packaging 4" loading="lazy">
+            <img width="2000" height="1334" src="../media/drift/drift6.webp" alt="Drift packaging 2" loading="lazy">
+            <img width="2000" height="1334" src="../media/drift/drift7.webp" alt="Drift packaging 3" loading="lazy">
+            <img width="853" height="1280" src="../media/drift/drift9.webp" alt="Drift packaging 4" loading="lazy">   
+            <img width="2000" height="1334" src="../media/drift/drift12.webp" alt="Drift packaging 4" loading="lazy">                                              
+            <img width="2000" height="1335" src="../media/drift/drift10.webp" alt="Drift packaging 4" loading="lazy"> 
+            <img width="2000" height="1335" src="../media/drift/drift11.webp" alt="Drift packaging 4" loading="lazy"> 
+          </div>
+
+        </section>
+
+        <!-- PROJECT DETAIL — TRAP -->
+        <section class="project-detail" data-project="trap" hidden>
+
+          <a href="trap.html"
+            class="project-expand"
+            aria-label="View project full screen"
+            title="View full screen">
+            <i class="icon icon-maximize" aria-hidden="true"></i>
+          </a>
+
+
+          <h2>
+            <a href="trap.html" class="project-title">
+              <span class="scramble-text">Buenos Aires Trap 2024 — Rebranding</span>
+            </a>
+          </h2>
+
+          <p class="project-tags">
+            Branding
+          </p>
+
+          <p class="project-desc">
+            Buenos Aires Trap 2024 was a festival held in December 2024 in Buenos Aires, Argentina. It brought together some of the biggest names in the global trap scene. Trap is a genre that has become hugely popular in recent years and, in Argentina, it has built a very distinct identity through artists like Duki, Neo Pistea and Nicki Nicole, among others.
+          </p>
+
+          <p class="project-desc">
+            In my opinion, the festival's original design didn't reflect trap culture, the artists on the lineup or the crowd that showed up. So I decided to completely redesign the visual identity, to better capture the essence of the genre and its community.
+          </p>
+
+          <div class="project-gallery">
+            <img width="1080" height="824" src="../media/trap/trap5.webp" alt="Trap 5" loading="lazy">
+            <img width="2000" height="1334" src="../media/trap/trap6.webp" alt="Trap 6" loading="lazy">
+            <img width="457" height="640" src="../media/trap/trap7.webp" alt="Trap 7" loading="lazy">
+            <img width="1441" height="190" src="../media/trap/trap8.webp" alt="Trap 8" loading="lazy">
+            <img width="1441" height="221" src="../media/trap/trap9.webp" alt="Trap 9" loading="lazy">
+            <img width="640" height="459" src="../media/trap/trap10.webp" alt="Trap 10" loading="lazy">
+            <img width="398" height="640" src="../media/trap/trap11.webp" alt="Trap 11" loading="lazy">                                    
+            <img width="1280" height="562" src="../media/trap/trap13.webp" alt="Trap 13" loading="lazy">      
+            <img width="1280" height="561" src="../media/trap/trap14.webp" alt="Trap 14" loading="lazy">                                   
+          </div>
+
+        </section>
+        
+
+      </div>
+  </div>
+
+
+    <!-- Cursor personalizado -->
+    <div class="cursor">
+    <svg width="60" height="60">
+        <circle cx="30" cy="30" r="10" stroke="black" stroke-width="1" fill="white"></circle>
+    </svg>
+    </div>
+
+
+  <div class="fixed-bar">
+    <nav class="nav-links">
+      
+      <a href="#top">
+        <img class="nav-logo" alt="Martina logo">
+      </a>
+
+      <div class="nav-items">
+        <a href="#sobre-mi" class="nav-link"><span>ABOUT ME</span></a>
+        <a href="contact.html" class="nav-link"><span>CONTACT</span></a>
+          <!-- Toggle dark / light -->
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <i class="icon icon-moon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="social-icons">
+      <a href="https://www.instagram.com/by_mrtna/" target="_blank" rel="noopener" aria-label="Instagram">
+        <i class="icon icon-instagram" aria-hidden="true"></i>
+      </a>
+
+      <a href="https://www.linkedin.com/in/martinaheili" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <i class="icon icon-linkedin" aria-hidden="true"></i>
+      </a>
+
+      <a href="mailto:martinaheiliz@gmail.com" aria-label="Email">
+        <i class="icon icon-email" aria-hidden="true"></i>
+      </a>
+
+      <span class="footer-lang"><a href="../index.html" data-set-lang="es" lang="es">ES</a><span aria-hidden="true">/</span><a href="index.html" data-set-lang="en" lang="en" aria-current="true">EN</a></span>
+    </div>
+
+    <div class="footer-cta">
+      <a href="contact.html">contact me</a>
+    </div>
+  </div>
+
+  <div class="page-transition-overlay">
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+  </div>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Tu JS principal -->
+    <script src="../js/page-transitions.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/theme.js"></script>
+<script src="../js/lang.js"></script>
+</body>
+</html>
