@@ -1081,15 +1081,29 @@ a {
     box-shadow: -1px 0 1px rgba(0,0,0,0.1);
   }
 
+  /* Botón cerrar panel: mismo estilo que el botón de pantalla completa */
   .column.right .close-panel {
-    display: block;
-    opacity: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: absolute;
     top: 1rem;
     right: 1.5rem;
-    font-size: 2rem;
+    width: 2.2em;
+    height: 2.2em;
+    padding: 0;
+    font-size: 1rem;
     cursor: pointer;
-    color: var(--text-soft);
+    background: var(--nav-bg);
+    color: var(--text-invert);
+    border: 1px solid var(--nav-bg);
+    border-radius: 1px;
+    transition: all 0.2s ease;
+  }
+
+  .column.right .close-panel:hover {
+    background: transparent;
+    color: var(--text-main);
   }
 
   .logo { width: 95vw; }
