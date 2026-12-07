@@ -111,6 +111,10 @@ function updateBar() {
 function setInitialBar() {
   const initialSizes = getBarInitialSizes();
 
+  // Altura de la barra cerrada para el CSS (centra el contenido verticalmente).
+  // No interviene en la animación: solo la lee el CSS de .nav-links.
+  bar.style.setProperty("--bar-h", initialSizes.height + "px");
+
   // Configuramos barra
   gsap.set(bar, {
     width: initialSizes.width,

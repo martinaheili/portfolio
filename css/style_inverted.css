@@ -242,7 +242,7 @@
   .project-nav a { font-size: 0.6rem; }
   .project-nav i { font-size: 0.7rem; }
   .fixed-bar .nav-links a { font-size: 0.65rem; }
-  .nav-items { gap: 15px; padding-top: 1px; }
+  .nav-items { gap: 15px; }
   .nav-logo { height: 0.8rem; }
   .proto-link { font-size: 0.6rem; }
 }

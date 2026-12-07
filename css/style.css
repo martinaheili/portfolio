@@ -210,7 +210,7 @@ a {
   height: 40px;
   background: var(--nav-bg);
   z-index: 9999;
-  border-radius: 1px;
+  border-radius: 4px;
 
   display: flex;
   align-items: center;
@@ -220,13 +220,17 @@ a {
 }
 
 /* navbar dentro del rectángulo */
+/* La fila de navegación mide lo que la barra cerrada (--bar-h, lo pone el JS)
+   y centra su contenido. align-self la mantiene arriba cuando la barra
+   se expande en footer, como antes. */
 .fixed-bar .nav-links {
   display: flex;
-  align-items: flex-start;
+  align-self: flex-start;
+  align-items: center;
   justify-content: space-between;
-  height: 100%;
+  height: var(--bar-h, 100%);
   width: 100%;
-  padding: 13px 16px;
+  padding: 0 16px;
 }
 
 /* links */
@@ -248,6 +252,7 @@ a {
 
 .nav-items {
   display: flex;
+  align-items: center;
   gap: 24px;
 }
 
@@ -996,8 +1001,8 @@ a {
   .fixed-bar .nav-links a { font-size: 1.3rem; }
   .fixed-bar { bottom: 35px; }
   .theme-toggle { font-size: 1.3rem; }
-  .nav-items { gap: 2.5rem; padding-top: .45rem; }
-  .fixed-bar .nav-links { padding: 1rem 1.5rem; }
+  .nav-items { gap: 2.5rem; }
+  .fixed-bar .nav-links { padding: 0 1.5rem; }
   .social-icons a { font-size: 2rem; }
   .about-block h3 { font-size: 1.2rem; }
   .about-block p { font-size: 1.2rem; }
@@ -1220,7 +1225,6 @@ a {
   .fixed-bar .nav-links a {font-size: 0.8rem;}
   .theme-toggle {font-size: 0.8rem;}
   .nav-logo {height: 1rem;}
-  .fixed-bar .nav-links {padding-top: 1.1rem;}
   .column.right {padding: 1rem;}
   .column.right .close-panel {top: 1rem; right: 1rem; }
 
@@ -1251,7 +1255,6 @@ a {
     flex: 1;
     justify-content: space-between;
     gap: 0;
-    padding-top: 1rem;
   }
   .fixed-bar .nav-links a { font-size: .9rem; }
   .theme-toggle { padding-left: 8rem; }

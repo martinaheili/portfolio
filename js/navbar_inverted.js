@@ -33,6 +33,10 @@ function positionBarInv() {
   const w = window.innerWidth;
   const height = getBarBaseHeight();
 
+  // Altura de la barra cerrada para el CSS (centra el contenido verticalmente).
+  // No interviene en la animación: solo la lee el CSS de .nav-links.
+  barInv.style.setProperty("--bar-h", height + "px");
+
   // ==========================
   // DESKTOP → alineado a columna
   // ==========================
