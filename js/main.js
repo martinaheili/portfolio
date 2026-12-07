@@ -275,6 +275,8 @@ if (closePanelBtn) {
     closePanel();
     projectDetails.forEach(d => d.hidden = true);
     aboutBlocks.forEach(el => el.style.display = "");
+    resetPanelScroll();
+    currentPanelContent = null;
   });
 }
 
@@ -285,6 +287,21 @@ if (rightPanel) {
 // ==========================
 // PROJECT DETAIL 
 // ==========================
+// Sube el panel arriba al instante. Sin el scroll-behavior: auto temporal,
+// el "scroll-behavior: smooth" global lo animaría y la animación de entrada
+// de la galería calcularía las posiciones a medio camino (imágenes invisibles).
+function resetPanelScroll() {
+  if (!rightPanel) return;
+  const prev = rightPanel.style.scrollBehavior;
+  rightPanel.style.scrollBehavior = "auto";
+  rightPanel.scrollTop = 0;
+  rightPanel.style.scrollBehavior = prev;
+}
+
+// Proyecto abierto ahora en el panel (null = CV). Solo se vuelve arriba
+// al cambiar de contenido, no al pinchar otra imagen del mismo proyecto.
+let currentPanelContent = null;
+
 function animateProjectGallery() {
   gsap.utils.toArray('.project-detail:not([hidden]) img').forEach(img => {
     gsap.fromTo(img, { opacity: 0, y: 60 }, {
@@ -326,6 +343,10 @@ projectLinks.forEach(link => {
       f.removeAttribute("data-src");
     });
     aboutBlocks.forEach(el => el.style.display = "none");
+    if (project !== currentPanelContent) {
+      resetPanelScroll();
+      currentPanelContent = project;
+    }
     if (window.innerWidth <= 1024) openPanel();
     animateProjectGallery();
   });
@@ -388,6 +409,10 @@ document.querySelectorAll('.project-detail .proto-link').forEach(link => {
 function showCV() {
   projectDetails.forEach(d => d.hidden = true);
   aboutBlocks.forEach(el => el.style.display = "");
+  if (currentPanelContent !== null) {
+    resetPanelScroll();
+    currentPanelContent = null;
+  }
   if (window.innerWidth <= 820) openPanel();
 }
 
