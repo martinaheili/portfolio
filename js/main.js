@@ -55,6 +55,27 @@ gsap.fromTo(
   }
 );
 
+// Móvil: el logo grande empieza un poco más abajo (aire para el ES / EN de arriba)
+// y vuelve a su sitio de siempre mientras se encoge. Solo mueve "top": la animación
+// de tamaño de arriba no se toca.
+if (logo && window.matchMedia("(max-width: 480px)").matches) {
+  gsap.fromTo(
+    logo,
+    { top: "2rem" },
+    {
+      top: "1rem",
+      ease: "none",
+      scrollTrigger: {
+        trigger: leftCol,
+        scroller: leftCol,
+        start: "top top",
+        end: "+=200",
+        scrub: 0.6
+      }
+    }
+  );
+}
+
 // ==========================
 // CURSOR PERSONALIZADO
 // ==========================
