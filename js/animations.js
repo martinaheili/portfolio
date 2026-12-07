@@ -96,7 +96,7 @@ function showSuccessMessage() {
   if (rightCol) {
     rightCol.innerHTML = `
       <div class="contact-success">
-        <img src="media/sticker.png" class="success-sticker" alt="Éxito">
+        <img src="media/sticker.webp" class="success-sticker" alt="Éxito">
         <p class="success-text">¡Muchas gracias por tu mensaje!</p>
         <p class="success-subtext">Ya estamos en contacto ;)</p>
       </div>
@@ -110,7 +110,7 @@ function showMobileSuccessMessage() {
   if (mobileFormWrapper) {
     mobileFormWrapper.innerHTML = `
       <div class="contact-success">
-        <img src="media/sticker.png" class="success-sticker" alt="Éxito">
+        <img src="media/sticker.webp" class="success-sticker" alt="Éxito">
         <p class="success-text">¡Muchas gracias por tu mensaje!</p>
         <p class="success-subtext">Ya estamos en contacto ;)</p>
       </div>

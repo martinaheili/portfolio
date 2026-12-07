@@ -4,11 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>mrtna.</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem("user-theme");
+      if (!t) { var h = new Date().getHours(); t = (h >= 19 || h < 8) ? "dark" : "light"; }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="css/style.css">
   <!-- DM Mono desde Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap" rel="stylesheet">
   <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
@@ -52,12 +63,12 @@
           <a href="#"
             class="project-link project-medium project-rotate-left"
             data-project="yume">
-            <img src="media/yume/yume1.webp" alt="Yume 1">
+            <img width="1361" height="1925" src="media/yume/yume1.webp" alt="Yume 1">
           </a>
           <a href="#"
             class="project-link project-medium"
             data-project="yume">
-            <img src="media/yume/yume2.png" alt="Yume 2">
+            <img width="1271" height="2000" src="media/yume/yume2.webp" alt="Yume 2">
           </a>
           <a href="#"
             class="project-link project-large"
@@ -67,40 +78,40 @@
           <a href="#"
             class="project-link project-extralarge project-rotate-right"
             data-project="yume">
-            <img src="media/yume/yume3.png" alt="Yume 3" loading="lazy">
+            <img width="1540" height="1524" src="media/yume/yume3.webp" alt="Yume 3" loading="lazy">
           </a>
           <a href="#"
             class="project-link project-extralarge"
             data-project="yume">
-            <img src="media/yume/yume4.webp" alt="Yume 4" loading="lazy">
+            <img width="2000" height="1334" src="media/yume/yume4.webp" alt="Yume 4" loading="lazy">
           </a>
 
         <!-- chinito -->
           <a href="#"
             class="project-link project-medium"
             data-project="permanent-smile">
-            <img src="media/chinito/chinito1.png" alt="Permanent Smile" loading="lazy">
+            <img width="517" height="640" src="media/chinito/chinito1.webp" alt="Permanent Smile" loading="lazy">
           </a>
           <a href="#"
              class="project-link project-medium"
              data-project="permanent-smile">
-            <img src="media/chinito/chinito2.png" alt="Proyecto 1" loading="lazy">
+            <img width="640" height="431" src="media/chinito/chinito2.webp" alt="Proyecto 1" loading="lazy">
           </a>
           <a href="#"
              class="project-link project-large project-rotate-right"
              data-project="permanent-smile">
-            <img src="media/chinito/chinito3.png" alt="Proyecto 1" loading="lazy">
+            <img width="640" height="637" src="media/chinito/chinito3.webp" alt="Proyecto 1" loading="lazy">
           </a>
           <a href="#"
           class="project-link project-extralarge"
           data-project="permanent-smile">
-            <img src="media/chinito/chinito4.png" alt="Proyecto 1" loading="lazy">
+            <img width="640" height="571" src="media/chinito/chinito4.webp" alt="Proyecto 1" loading="lazy">
           </a>
           <a href="#" class="project-link project-medium" data-project="permanent-smile">
-            <img src="media/chinito/chinito5.webp" alt="Proyecto 1" loading="lazy">
+            <img width="2000" height="1419" src="media/chinito/chinito5.webp" alt="Proyecto 1" loading="lazy">
           </a>
           <a href="#" class="project-link project-medium" data-project="permanent-smile">
-            <img src="media/chinito/chinito6.webp" alt="Proyecto 1" loading="lazy">
+            <img width="2000" height="1419" src="media/chinito/chinito6.webp" alt="Proyecto 1" loading="lazy">
           </a>
 
         <!-- dosis -->
@@ -113,32 +124,32 @@
           <a href="#"
             class="project-link project-large project-rotate-left"
             data-project="dosis">
-            <img src="media/dosis/dosis2.png" alt="Dosis 2" loading="lazy">
+            <img width="506" height="640" src="media/dosis/dosis2.webp" alt="Dosis 2" loading="lazy">
           </a>
 
           <a href="#"
             class="project-link project-small"
             data-project="dosis">
-            <img src="media/dosis/dosis4.png" alt="Dosis 4" loading="lazy">
+            <img width="547" height="600" src="media/dosis/dosis4.webp" alt="Dosis 4" loading="lazy">
           </a>
 
           <a href="#"
             class="project-link project-extralarge project-rotate-right"
             data-project="dosis">
-            <img src="media/dosis/dosis3.png" alt="Dosis 3" loading="lazy">
+            <img width="640" height="474" src="media/dosis/dosis3.webp" alt="Dosis 3" loading="lazy">
           </a>
 
 
           <a href="#"
             class="project-link project-medium project-rotate-left"
             data-project="dosis">
-            <img src="media/dosis/dosis5.png" alt="Dosis 5" loading="lazy">
+            <img width="1280" height="905" src="media/dosis/dosis5.webp" alt="Dosis 5" loading="lazy">
           </a>
 
           <a href="#"
             class="project-link project-medium project-rotate-right"
             data-project="dosis">
-            <img src="media/dosis/dosis6.png" alt="Dosis 6" loading="lazy">
+            <img width="635" height="640" src="media/dosis/dosis6.webp" alt="Dosis 6" loading="lazy">
           </a>
 
 
@@ -147,55 +158,55 @@
           <a href="#"
              class="project-link project-large"
              data-project="drift">
-            <img src="media/drift/drift1.png" alt="Proyecto 2" loading="lazy">
+            <img width="2000" height="1079" src="media/drift/drift1.webp" alt="Proyecto 2" loading="lazy">
           </a>
           <a href="#"
              class="project-link project-medium project-rotate-left"
              data-project="drift">
-            <img src="media/drift/drift2.webp" alt="Proyecto 2" loading="lazy">
+            <img width="1414" height="2000" src="media/drift/drift2.webp" alt="Proyecto 2" loading="lazy">
           </a>
           <a href="#"
              class="project-link project-medium"
              data-project="drift">
-            <img src="media/drift/drift3.webp" alt="Proyecto 2" loading="lazy">
+            <img width="1414" height="2000" src="media/drift/drift3.webp" alt="Proyecto 2" loading="lazy">
           </a>
           <a href="#"
              class="project-link project-extralarge" data-project="drift">
-            <img src="media/drift/drift4.png" alt="Proyecto 2" loading="lazy">
+            <img width="1280" height="1019" src="media/drift/drift4.webp" alt="Proyecto 2" loading="lazy">
           </a>
 
 
         <!-- trap -->
 
           <a href="#" class="project-link project-medium" data-project="trap">
-            <img src="media/trap/trap1.png" alt="Proyecto 3" loading="lazy">
+            <img width="640" height="441" src="media/trap/trap1.webp" alt="Proyecto 3" loading="lazy">
           </a>
           <a href="#" class="project-link project-medium project-rotate-left" data-project="trap">
-            <img src="media/trap/trap2.png" alt="Proyecto 3" loading="lazy">
+            <img width="457" height="640" src="media/trap/trap2.webp" alt="Proyecto 3" loading="lazy">
           </a>
           <a href="#" class="project-link project-large project-rotate-left" data-project="trap">
-            <img src="media/trap/trap4.png" alt="Proyecto 3" loading="lazy">
+            <img width="640" height="604" src="media/trap/trap4.webp" alt="Proyecto 3" loading="lazy">
           </a>
           <a href="#" class="project-link project-small project-rotate-right" data-project="trap">
-            <img src="media/trap/trap3.png" alt="Proyecto 3" loading="lazy">
+            <img width="1584" height="501" src="media/trap/trap3.webp" alt="Proyecto 3" loading="lazy">
           </a>
 
         <!-- pantera rosa -->
 
           <!-- <a href="#" class="project-link project-medium project-rotate-right" data-project="pink-panther">
-            <img src="media/panterarosa/pantera1.png" alt="Pantera Rosa" loading="lazy">
+            <img width="2000" height="1988" src="media/panterarosa/pantera1.webp" alt="Pantera Rosa" loading="lazy">
           </a>
 
         <a href="#"
           class="project-link project-medium project-rotate-left"
           data-project="pink-panther">
-          <img src="media/panterarosa/pantera2.png" alt="Pantera Rosa" loading="lazy">
+          <img width="2000" height="1988" src="media/panterarosa/pantera2.webp" alt="Pantera Rosa" loading="lazy">
         </a>
 
         <a href="#"
           class="project-link project-extralarge project-rotate-left"
           data-project="pink-panther">
-          <img src="media/panterarosa/pantera3.png" alt="Pantera Rosa" loading="lazy">
+          <img width="2000" height="1009" src="media/panterarosa/pantera3.webp" alt="Pantera Rosa" loading="lazy">
         </a> -->
         
 
@@ -354,26 +365,26 @@
 
           <div class="project-gallery">
               <div class="video-wrapper">
-                <iframe src="https://player.vimeo.com/video/1185454699?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                <iframe data-src="https://player.vimeo.com/video/1185454699?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
               </div>
-              <img src="media/yume/splashscreen.webp" alt="Splashscreen Yume" loading="lazy">
-              <img src="media/yume/appicon.webp" alt="App Icon Yume" loading="lazy">
+              <img width="2000" height="1500" src="media/yume/splashscreen.webp" alt="Splashscreen Yume" loading="lazy">
+              <img width="2000" height="1334" src="media/yume/appicon.webp" alt="App Icon Yume" loading="lazy">
               <div class="video-wrapper">
-                <iframe src="https://player.vimeo.com/video/1197729844?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                <iframe data-src="https://player.vimeo.com/video/1197729844?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
               </div>
-              <img src="media/yume/iphone1.webp" alt="Yume iPhone 1" loading="lazy">
-              <img src="media/yume/iphones.webp" alt="Yume iPhones" loading="lazy">
-              <img src="media/yume/macbook.webp" alt="Yume Macbook" loading="lazy">
-              <img src="media/yume/Laptop.webp" alt="Yume Laptop" loading="lazy">
-              <img src="media/yume/Bus.webp" alt="Yume Bus" loading="lazy">
-              <img src="media/yume/parking.webp" alt="Yume Parking" loading="lazy">
-              <img src="media/yume/yume4.webp" alt="Yume 4" loading="lazy">
-              <img src="media/yume/Tarjeta.webp" alt="Yume Tarjeta" loading="lazy">
-              <img src="media/yume/postales.webp" alt="Yume Postales" loading="lazy">
-              <img src="media/yume/mask.webp" alt="Yume Mask" loading="lazy">
-              <img src="media/yume/woman.webp" alt="Yume Woman" loading="lazy">
+              <img width="2000" height="1883" src="media/yume/iphone1.webp" alt="Yume iPhone 1" loading="lazy">
+              <img width="2000" height="1334" src="media/yume/iphones.webp" alt="Yume iPhones" loading="lazy">
+              <img width="1501" height="2000" src="media/yume/macbook.webp" alt="Yume Macbook" loading="lazy">
+              <img width="2000" height="1334" src="media/yume/Laptop.webp" alt="Yume Laptop" loading="lazy">
+              <img width="2000" height="1500" src="media/yume/Bus.webp" alt="Yume Bus" loading="lazy">
+              <img width="2000" height="1334" src="media/yume/parking.webp" alt="Yume Parking" loading="lazy">
+              <img width="2000" height="1334" src="media/yume/yume4.webp" alt="Yume 4" loading="lazy">
+              <img width="1869" height="1869" src="media/yume/Tarjeta.webp" alt="Yume Tarjeta" loading="lazy">
+              <img width="1964" height="1964" src="media/yume/postales.webp" alt="Yume Postales" loading="lazy">
+              <img width="1984" height="1506" src="media/yume/mask.webp" alt="Yume Mask" loading="lazy">
+              <img width="1654" height="2000" src="media/yume/woman.webp" alt="Yume Woman" loading="lazy">
               <div class="video-wrapper">
-                <iframe src="https://player.vimeo.com/video/1193391996?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                <iframe data-src="https://player.vimeo.com/video/1193391996?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
               </div>
           </div>
 
@@ -418,14 +429,14 @@
 
 
           <div class="project-gallery">
-            <img src="media/chinito/Posters.gif" alt="Posters gif" loading="lazy">
-            <img src="media/chinito/envelope.webp" alt="Envelope" loading="lazy">
-            <img src="media/chinito/Brochure.gif" alt="Brochure" loading="lazy">
-            <img src="media/chinito/catalogue.webp" alt="Catalogue" loading="lazy">
-            <img src="media/chinito/Catalogue.gif" alt="Catalogue gif" loading="lazy">
-            <img src="media/chinito/ticket.webp" alt="Ticket" loading="lazy">
-            <img src="media/chinito/banner.webp" alt="Banners" loading="lazy">
-            <img src="media/chinito/billboard.webp" alt="Billboard" loading="lazy">
+            <img width="936" height="850" src="media/chinito/Posters.webp" alt="Posters gif" loading="lazy">
+            <img width="1280" height="765" src="media/chinito/envelope.webp" alt="Envelope" loading="lazy">
+            <img width="1120" height="1000" src="media/chinito/Brochure.webp" alt="Brochure" loading="lazy">
+            <img width="2000" height="1358" src="media/chinito/catalogue.webp" alt="Catalogue" loading="lazy">
+            <img width="864" height="626" src="media/chinito/catalogue_anim.webp" alt="Catalogue gif" loading="lazy">
+            <img width="2000" height="1328" src="media/chinito/ticket.webp" alt="Ticket" loading="lazy">
+            <img width="2000" height="1500" src="media/chinito/banner.webp" alt="Banners" loading="lazy">
+            <img width="2000" height="1286" src="media/chinito/billboard.webp" alt="Billboard" loading="lazy">
           </div>
 
         </section>
@@ -460,7 +471,7 @@
           </p>
 
           <div class="project-gallery">
-            <img src="media/dosis/3piezas.gif" alt="3 piezas dosis" loading="lazy">
+            <img width="1613" height="907" src="media/dosis/3piezas.webp" alt="3 piezas dosis" loading="lazy">
           </div>
 
           <p class="project-desc">
@@ -476,8 +487,8 @@
           </p>
 
           <div class="project-gallery">
-            <img src="media/dosis/Diogenes.gif" alt="Diogenes" loading="lazy">
-            <img src="media/dosis/diogenes_desplegado.webp" alt="Diogenes desplegado" loading="lazy">
+            <img width="1007" height="567" src="media/dosis/Diogenes.webp" alt="Diogenes" loading="lazy">
+            <img width="1280" height="720" src="media/dosis/diogenes_desplegado.webp" alt="Diogenes desplegado" loading="lazy">
           </div>
 
           <p class="project-desc">
@@ -489,8 +500,8 @@
           </p>
 
           <div class="project-gallery">
-            <img src="media/dosis/Toc2.gif" alt="Toc 2" loading="lazy">
-            <img src="media/dosis/Toc.gif" alt="Toc 1" loading="lazy">
+            <img width="967" height="544" src="media/dosis/Toc2.webp" alt="Toc 2" loading="lazy">
+            <img width="907" height="510" src="media/dosis/Toc.webp" alt="Toc 1" loading="lazy">
           </div>
 
           <p class="project-desc">
@@ -502,9 +513,9 @@
           </p>
 
           <div class="project-gallery">
-            <img src="media/dosis/bipolaridad.gif" alt="Bipolaridad" loading="lazy">
-            <img src="media/dosis/bipolaridad_desplegado.webp" alt="Bipolaridad desplegado" loading="lazy">
-            <img src="media/dosis/empaque.gif" alt="Empaque dosis" loading="lazy">
+            <img width="1056" height="594" src="media/dosis/bipolaridad.webp" alt="Bipolaridad" loading="lazy">
+            <img width="1280" height="720" src="media/dosis/bipolaridad_desplegado.webp" alt="Bipolaridad desplegado" loading="lazy">
+            <img width="960" height="540" src="media/dosis/empaque.webp" alt="Empaque dosis" loading="lazy">
           </div>
 
         </section>
@@ -548,13 +559,13 @@
           </p>
 
           <div class="project-gallery">
-            <img src="media/drift/drift8.webp" alt="Drift packaging 4" loading="lazy">
-            <img src="media/drift/drift6.webp" alt="Drift packaging 2" loading="lazy">
-            <img src="media/drift/drift7.webp" alt="Drift packaging 3" loading="lazy">
-            <img src="media/drift/drift9.webp" alt="Drift packaging 4" loading="lazy">   
-            <img src="media/drift/drift12.webp" alt="Drift packaging 4" loading="lazy">                                              
-            <img src="media/drift/drift10.webp" alt="Drift packaging 4" loading="lazy"> 
-            <img src="media/drift/drift11.webp" alt="Drift packaging 4" loading="lazy"> 
+            <img width="1334" height="2000" src="media/drift/drift8.webp" alt="Drift packaging 4" loading="lazy">
+            <img width="2000" height="1334" src="media/drift/drift6.webp" alt="Drift packaging 2" loading="lazy">
+            <img width="2000" height="1334" src="media/drift/drift7.webp" alt="Drift packaging 3" loading="lazy">
+            <img width="853" height="1280" src="media/drift/drift9.webp" alt="Drift packaging 4" loading="lazy">   
+            <img width="2000" height="1334" src="media/drift/drift12.webp" alt="Drift packaging 4" loading="lazy">                                              
+            <img width="2000" height="1335" src="media/drift/drift10.webp" alt="Drift packaging 4" loading="lazy"> 
+            <img width="2000" height="1335" src="media/drift/drift11.webp" alt="Drift packaging 4" loading="lazy"> 
           </div>
 
         </section>
@@ -587,15 +598,15 @@
           </p>
 
           <div class="project-gallery">
-            <img src="media/trap/trap5.gif" alt="Trap 5" loading="lazy">
-            <img src="media/trap/trap6.webp" alt="Trap 6" loading="lazy">
-            <img src="media/trap/trap7.png" alt="Trap 7" loading="lazy">
-            <img src="media/trap/trap8.png" alt="Trap 8" loading="lazy">
-            <img src="media/trap/trap9.png" alt="Trap 9" loading="lazy">
-            <img src="media/trap/trap10.png" alt="Trap 10" loading="lazy">
-            <img src="media/trap/trap11.png" alt="Trap 11" loading="lazy">                                    
-            <img src="media/trap/trap13.png" alt="Trap 13" loading="lazy">      
-            <img src="media/trap/trap14.png" alt="Trap 14" loading="lazy">                                   
+            <img width="1080" height="824" src="media/trap/trap5.webp" alt="Trap 5" loading="lazy">
+            <img width="2000" height="1334" src="media/trap/trap6.webp" alt="Trap 6" loading="lazy">
+            <img width="457" height="640" src="media/trap/trap7.webp" alt="Trap 7" loading="lazy">
+            <img width="1441" height="190" src="media/trap/trap8.webp" alt="Trap 8" loading="lazy">
+            <img width="1441" height="221" src="media/trap/trap9.webp" alt="Trap 9" loading="lazy">
+            <img width="640" height="459" src="media/trap/trap10.webp" alt="Trap 10" loading="lazy">
+            <img width="398" height="640" src="media/trap/trap11.webp" alt="Trap 11" loading="lazy">                                    
+            <img width="1280" height="562" src="media/trap/trap13.webp" alt="Trap 13" loading="lazy">      
+            <img width="1280" height="561" src="media/trap/trap14.webp" alt="Trap 14" loading="lazy">                                   
           </div>
 
         </section>
@@ -630,7 +641,7 @@
             </button>
 
 
-            <audio id="groovy-audio">
+            <audio id="groovy-audio" preload="none">
               <source src="media/panterarosa/GroovyCat.mp3" type="audio/mpeg">
             </audio>
 
@@ -655,11 +666,11 @@
           </p>
 
           <div class="project-gallery">
-            <img src="media/panterarosa/pantera9.webp" alt="The Pink Panther vinyl 5" loading="lazy">
-            <img src="media/panterarosa/pantera5.webp" alt="The Pink Panther vinyl 1" loading="lazy">
-            <img src="media/panterarosa/pantera6.webp" alt="The Pink Panther vinyl 2" loading="lazy">
-            <img src="media/panterarosa/Pantera7.webp" alt="The Pink Panther vinyl 3" loading="lazy">
-            <img src="media/panterarosa/pantera8.webp" alt="The Pink Panther vinyl 4" loading="lazy">
+            <img width="2000" height="1348" src="media/panterarosa/pantera9.webp" alt="The Pink Panther vinyl 5" loading="lazy">
+            <img width="2000" height="1126" src="media/panterarosa/pantera5.webp" alt="The Pink Panther vinyl 1" loading="lazy">
+            <img width="2000" height="1126" src="media/panterarosa/pantera6.webp" alt="The Pink Panther vinyl 2" loading="lazy">
+            <img width="2000" height="1126" src="media/panterarosa/Pantera7.webp" alt="The Pink Panther vinyl 3" loading="lazy">
+            <img width="2000" height="1126" src="media/panterarosa/pantera8.webp" alt="The Pink Panther vinyl 4" loading="lazy">
           </div>
 
         </section>
@@ -708,7 +719,7 @@
     </div>
 
     <div class="footer-cta">
-      <a>contáctame</a>
+      <a href="contact.html">contáctame</a>
     </div>
   </div>
 

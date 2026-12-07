@@ -1,9 +1,15 @@
-window.addEventListener("load", () => {
+(() => {
 
   const overlay = document.querySelector(".page-transition-overlay")
   if (!overlay) return
 
   const cells = overlay.querySelectorAll("div")
+
+  // Si GSAP no ha cargado (CDN caído), no dejar la pantalla tapada
+  if (typeof gsap === "undefined") {
+    overlay.style.display = "none"
+    return
+  }
 
   // Detectar columnas según ancho pantalla
   let cols
@@ -74,4 +80,4 @@ window.addEventListener("load", () => {
 
   })
 
-})
+})()

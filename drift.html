@@ -4,10 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>(drift) / mrtna.</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem("user-theme");
+      if (!t) { var h = new Date().getHours(); t = (h >= 19 || h < 8) ? "dark" : "light"; }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/style_inverted.css">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="media/favicon.svg">  
@@ -69,13 +80,13 @@
   <!-- Columna derecha: galería de imágenes Drift -->
   <div class="column right-gallery">
     <div class="project-gallery">
-      <img src="media/drift/drift8.webp" alt="Drift packaging 4">
-      <img src="media/drift/drift6.webp" alt="Drift packaging 2">
-      <img src="media/drift/drift7.webp" alt="Drift packaging 3">
-      <img src="media/drift/drift9.webp" alt="Drift packaging 4">   
-      <img src="media/drift/drift12.webp" alt="Drift packaging 4">                                              
-      <img src="media/drift/drift10.webp" alt="Drift packaging 4"> 
-      <img src="media/drift/drift11.webp" alt="Drift packaging 4"> 
+      <img width="1334" height="2000" src="media/drift/drift8.webp" alt="Drift packaging 4">
+      <img width="2000" height="1334" src="media/drift/drift6.webp" alt="Drift packaging 2">
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="media/drift/drift7.webp" alt="Drift packaging 3">
+      <img loading="lazy" decoding="async" width="853" height="1280" src="media/drift/drift9.webp" alt="Drift packaging 4">   
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="media/drift/drift12.webp" alt="Drift packaging 4">                                              
+      <img loading="lazy" decoding="async" width="2000" height="1335" src="media/drift/drift10.webp" alt="Drift packaging 4"> 
+      <img loading="lazy" decoding="async" width="2000" height="1335" src="media/drift/drift11.webp" alt="Drift packaging 4"> 
     </div>
   </div>
 </div>

@@ -17,13 +17,11 @@ function setTheme(theme, save = true) {
 }
 
 // Función para detectar hora y aplicar tema automáticamente
+// (siempre llama a setTheme para que el icono quede sincronizado
+// con el tema que ya aplicó el script del <head>)
 function applyThemeByHour() {
   const hour = new Date().getHours();
-  if (hour >= 19 || hour < 8) {
-    if (root.getAttribute("data-theme") !== "dark") setTheme("dark", false);
-  } else {
-    if (root.getAttribute("data-theme") !== "light") setTheme("light", false);
-  }
+  setTheme(hour >= 19 || hour < 8 ? "dark" : "light", false);
 }
 
 // Al cargar la página: primero vemos si hay preferencia guardada

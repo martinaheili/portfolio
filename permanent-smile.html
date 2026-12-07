@@ -4,10 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>permanent smile / mrtna.</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem("user-theme");
+      if (!t) { var h = new Date().getHours(); t = (h >= 19 || h < 8) ? "dark" : "light"; }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/style_inverted.css">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
@@ -59,14 +70,14 @@
   <!-- Columna derecha: fotos (antes izquierda) -->
   <div class="column right-gallery">
     <div class="project-gallery">
-      <img src="media/chinito/Posters.gif" alt="Posters gif">
-      <img src="media/chinito/envelope.webp" alt="Envelope">
-      <img src="media/chinito/Brochure.gif" alt="Brochure">
-      <img src="media/chinito/catalogue.webp" alt="Catalogue">
-      <img src="media/chinito/Catalogue.gif" alt="Catalogue gif">
-      <img src="media/chinito/ticket.webp" alt="Ticket">
-      <img src="media/chinito/banner.webp" alt="Banners">
-      <img src="media/chinito/billboard.webp" alt="Billboard">
+      <img width="936" height="850" src="media/chinito/Posters.webp" alt="Posters gif">
+      <img width="1280" height="765" src="media/chinito/envelope.webp" alt="Envelope">
+      <img loading="lazy" decoding="async" width="1120" height="1000" src="media/chinito/Brochure.webp" alt="Brochure">
+      <img loading="lazy" decoding="async" width="2000" height="1358" src="media/chinito/catalogue.webp" alt="Catalogue">
+      <img loading="lazy" decoding="async" width="864" height="626" src="media/chinito/catalogue_anim.webp" alt="Catalogue gif">
+      <img loading="lazy" decoding="async" width="2000" height="1328" src="media/chinito/ticket.webp" alt="Ticket">
+      <img loading="lazy" decoding="async" width="2000" height="1500" src="media/chinito/banner.webp" alt="Banners">
+      <img loading="lazy" decoding="async" width="2000" height="1286" src="media/chinito/billboard.webp" alt="Billboard">
     </div>
   </div>
 </div>

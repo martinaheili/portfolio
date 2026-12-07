@@ -98,5 +98,6 @@ document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
 // --------------------------
 // INIT
 // --------------------------
+positionBarInv();
 window.addEventListener("load", positionBarInv);
 window.addEventListener("resize", positionBarInv);

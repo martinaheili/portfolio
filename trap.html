@@ -4,10 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>bsas trap 2024 / mrtna.</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem("user-theme");
+      if (!t) { var h = new Date().getHours(); t = (h >= 19 || h < 8) ? "dark" : "light"; }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/style_inverted.css">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
@@ -59,15 +70,15 @@
   <!-- Columna derecha: galería de imágenes Trap -->
   <div class="column right-gallery">
     <div class="project-gallery">
-      <img src="media/trap/trap5.gif" alt="Trap 5">
-      <img src="media/trap/trap6.webp" alt="Trap 6">
-      <img class="image-exception" src="media/trap/trap7.png" alt="Trap 7">
-      <img src="media/trap/trap8.png" alt="Trap 8">
-      <img src="media/trap/trap9.png" alt="Trap 9">
-      <img src="media/trap/trap10.png" alt="Trap 10">
-      <img class="image-exception" src="media/trap/trap11.png" alt="Trap 11">                                    
-      <img src="media/trap/trap13.png" alt="Trap 13">      
-      <img src="media/trap/trap14.png" alt="Trap 14">  
+      <img width="1080" height="824" src="media/trap/trap5.webp" alt="Trap 5">
+      <img width="2000" height="1334" src="media/trap/trap6.webp" alt="Trap 6">
+      <img loading="lazy" decoding="async" width="457" height="640" class="image-exception" src="media/trap/trap7.webp" alt="Trap 7">
+      <img loading="lazy" decoding="async" width="1441" height="190" src="media/trap/trap8.webp" alt="Trap 8">
+      <img loading="lazy" decoding="async" width="1441" height="221" src="media/trap/trap9.webp" alt="Trap 9">
+      <img loading="lazy" decoding="async" width="640" height="459" src="media/trap/trap10.webp" alt="Trap 10">
+      <img loading="lazy" decoding="async" width="398" height="640" class="image-exception" src="media/trap/trap11.webp" alt="Trap 11">                                    
+      <img loading="lazy" decoding="async" width="1280" height="562" src="media/trap/trap13.webp" alt="Trap 13">      
+      <img loading="lazy" decoding="async" width="1280" height="561" src="media/trap/trap14.webp" alt="Trap 14">  
     </div>
   </div>
 

@@ -66,6 +66,7 @@ logoLink.addEventListener("click", (e) => {
 });
 
 // Set inicial al cargar la página
+setInitialBar();
 window.addEventListener("load", () => {
   setInitialBar();
 });

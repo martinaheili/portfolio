@@ -4,10 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>yume / mrtna.</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem("user-theme");
+      if (!t) { var h = new Date().getHours(); t = (h >= 19 || h < 8) ? "dark" : "light"; }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/style_inverted.css">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
@@ -61,24 +72,24 @@
       <div class="video-wrapper">
         <iframe src="https://player.vimeo.com/video/1185454699?autoplay=1&muted=1&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
       </div>
-      <img src="media/yume/splashscreen.webp" alt="Splashscreen Yume">
-      <img src="media/yume/appicon.webp" alt="App Icon Yume">
+      <img width="2000" height="1500" src="media/yume/splashscreen.webp" alt="Splashscreen Yume">
+      <img width="2000" height="1334" src="media/yume/appicon.webp" alt="App Icon Yume">
       <div class="video-wrapper">
-        <iframe src="https://player.vimeo.com/video/1197729844?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <iframe loading="lazy" src="https://player.vimeo.com/video/1197729844?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
       </div>
-      <img src="media/yume/iphone1.webp" alt="Yume iPhone 1">
-      <img src="media/yume/iphones.webp" alt="Yume iPhones">
-      <img src="media/yume/macbook.webp" alt="Yume Macbook">
-      <img src="media/yume/Laptop.webp" alt="Yume Laptop">
-      <img src="media/yume/Bus.webp" alt="Yume Bus">
-      <img src="media/yume/parking.webp" alt="Yume Parking">
-      <img src="media/yume/yume4.webp" alt="Yume 4">
-      <img src="media/yume/Tarjeta.webp" alt="Yume Tarjeta">
-      <img src="media/yume/postales.webp" alt="Yume Postales">
-      <img src="media/yume/mask.webp" alt="Yume Mask">
-      <img src="media/yume/woman.webp" alt="Yume Woman">
+      <img loading="lazy" decoding="async" width="2000" height="1883" src="media/yume/iphone1.webp" alt="Yume iPhone 1">
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="media/yume/iphones.webp" alt="Yume iPhones">
+      <img loading="lazy" decoding="async" width="1501" height="2000" src="media/yume/macbook.webp" alt="Yume Macbook">
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="media/yume/Laptop.webp" alt="Yume Laptop">
+      <img loading="lazy" decoding="async" width="2000" height="1500" src="media/yume/Bus.webp" alt="Yume Bus">
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="media/yume/parking.webp" alt="Yume Parking">
+      <img loading="lazy" decoding="async" width="2000" height="1334" src="media/yume/yume4.webp" alt="Yume 4">
+      <img loading="lazy" decoding="async" width="1869" height="1869" src="media/yume/Tarjeta.webp" alt="Yume Tarjeta">
+      <img loading="lazy" decoding="async" width="1964" height="1964" src="media/yume/postales.webp" alt="Yume Postales">
+      <img loading="lazy" decoding="async" width="1984" height="1506" src="media/yume/mask.webp" alt="Yume Mask">
+      <img loading="lazy" decoding="async" width="1654" height="2000" src="media/yume/woman.webp" alt="Yume Woman">
       <div class="video-wrapper">
-        <iframe src="https://player.vimeo.com/video/1193391996?autoplay=1&muted=1&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <iframe loading="lazy" src="https://player.vimeo.com/video/1193391996?autoplay=1&muted=1&title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
       </div>
     </div>
   </div>

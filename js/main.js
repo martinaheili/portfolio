@@ -63,13 +63,12 @@ const links = document.querySelectorAll('a');
 
 gsap.set(circle, { xPercent: -50, yPercent: -50 });
 
+const cursorX = gsap.quickTo(circle, "x", { duration: 0.35, ease: "power2.out" });
+const cursorY = gsap.quickTo(circle, "y", { duration: 0.35, ease: "power2.out" });
+
 window.addEventListener("mousemove", e => {
-  gsap.to(circle, {
-    x: e.clientX,
-    y: e.clientY,
-    duration: 0.35,
-    ease: "power2.out"
-  });
+  cursorX(e.clientX);
+  cursorY(e.clientY);
 });
 
 links.forEach(link => {
@@ -153,10 +152,17 @@ if (floatingWords.length > 0 && container) {
   const repelDistance = 150;
   const repelStrength = 0.6;
 
+  // Una animación reutilizable por palabra (antes se creaban 8 nuevas en cada movimiento del ratón)
+  const movers = [...floatingWords].map(word => ({
+    word,
+    origX: +word.dataset.origX,
+    origY: +word.dataset.origY,
+    toX: gsap.quickTo(word, "x", { duration: 0.4, ease: "power2.out" }),
+    toY: gsap.quickTo(word, "y", { duration: 0.4, ease: "power2.out" })
+  }));
+
   window.addEventListener("mousemove", e => {
-    floatingWords.forEach(word => {
-      const origX = +word.dataset.origX;
-      const origY = +word.dataset.origY;
+    movers.forEach(({ word, origX, origY, toX, toY }) => {
       const rect = word.getBoundingClientRect();
       const dx = rect.left + rect.width / 2 - e.clientX;
       const dy = rect.top + rect.height / 2 - e.clientY;
@@ -164,13 +170,11 @@ if (floatingWords.length > 0 && container) {
 
       if (dist < repelDistance) {
         const force = (1 - dist / repelDistance) * repelStrength;
-        gsap.to(word, {
-          x: origX + Math.cos(Math.atan2(dy, dx)) * force * 50,
-          y: origY + Math.sin(Math.atan2(dy, dx)) * force * 50,
-          duration: 0.3
-        });
+        toX(origX + Math.cos(Math.atan2(dy, dx)) * force * 50);
+        toY(origY + Math.sin(Math.atan2(dy, dx)) * force * 50);
       } else {
-        gsap.to(word, { x: origX, y: origY, duration: 0.5 });
+        toX(origX);
+        toY(origY);
       }
     });
   });
@@ -316,6 +320,11 @@ projectLinks.forEach(link => {
     if (!active) return;
 
     active.hidden = false;
+    // Los vídeos de Vimeo solo se cargan al abrir el proyecto
+    active.querySelectorAll("iframe[data-src]").forEach(f => {
+      f.src = f.dataset.src;
+      f.removeAttribute("data-src");
+    });
     aboutBlocks.forEach(el => el.style.display = "none");
     if (window.innerWidth <= 1024) openPanel();
     animateProjectGallery();
