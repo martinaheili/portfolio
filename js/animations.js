@@ -2,11 +2,10 @@ const wrapper = document.querySelector('.editable-wrapper')
 
 /*
   FOTO EDITABLE TIPO FIGMA (interact.js)
-  - Mantiene la proporción al redimensionar (antes la foto se deformaba)
+  - Redimensionado libre: la foto se deforma a propósito (es la gracia)
   - Tamaño mínimo para que no desaparezca ni se dé la vuelta
   - Pausa la animación flotante mientras se arrastra o redimensiona
     (las clases .dragging / .resizing ya existían en el CSS pero no se añadían)
-  - La altura la da la propia imagen (height: auto), no un valor fijo en px
 */
 
 function moveTo(target, x, y) {
@@ -24,7 +23,6 @@ interact('.editable-wrapper')
       right: '.tr, .br'
     },
     modifiers: [
-      interact.modifiers.aspectRatio({ ratio: 'preserve' }),
       interact.modifiers.restrictSize({ min: { width: 60, height: 60 } })
     ],
     listeners: {
@@ -41,6 +39,8 @@ interact('.editable-wrapper')
         // y se compensa, para que se mueva solo el borde del que se tira.
         const before = target.getBoundingClientRect()
         target.style.width = event.rect.width + 'px'
+        target.style.height = event.rect.height + 'px'
+        target.querySelector('.editable-photo').style.height = '100%'
         const after = target.getBoundingClientRect()
 
         x += before.left + event.deltaRect.left - after.left
