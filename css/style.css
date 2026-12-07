@@ -1315,75 +1315,66 @@ a {
 /* ============================= */
 /* IDIOMA (ES / EN)              */
 /* ============================= */
-/* Arriba a la derecha en todas las páginas, con el mismo estilo que el botón
-   de pantalla completa (fondo oscuro, letras beige, --radius). */
+/* Texto en la esquina superior derecha de la columna izquierda.
+   No está fijado: se va con el scroll de la columna. */
 .lang-switch {
-  position: fixed;
+  position: absolute;
   top: 1rem;
   right: 1rem;
-  z-index: 9000; /* por debajo de la barra y de la transición de página */
+  z-index: 50;
   display: flex;
   align-items: center;
   gap: 0.35em;
-  height: calc(var(--expand-size) * 2.2);
-  padding: 0 0.7em;
   font-family: 'DM Mono', monospace;
-  font-size: var(--expand-size);
+  font-size: 0.75rem;
   text-transform: uppercase;
-  background: var(--nav-bg);
-  color: var(--text-invert);
-  border: 1px solid var(--nav-bg);
-  border-radius: var(--radius);
+  color: var(--text-soft);
 }
 
-.lang-switch a,
-.footer-lang a {
-  color: inherit;
+.lang-switch a {
+  color: var(--text-soft);
   text-decoration: none;
-  opacity: 0.45;
-  transition: opacity 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .lang-switch a:hover,
-.lang-switch a[aria-current],
-.footer-lang a:hover,
-.footer-lang a[aria-current] {
-  opacity: 1;
+.lang-switch a[aria-current] {
+  color: var(--text-main);
 }
 
-.lang-switch > span,
-.footer-lang > span {
-  opacity: 0.45;
-}
-
-/* En la home, cuando el panel muestra un proyecto, esa esquina es del botón
-   de pantalla completa; y en móvil, cuando el panel está abierto, de la ×. */
-body:has(.column.right .project-detail:not([hidden])) .lang-switch,
-body[style*="overflow: hidden"] .lang-switch {
-  display: none;
-}
-
-/* Copia en el footer: en la fila de los iconos, encima de "contáctame".
-   Aparece y desaparece con ellos. */
-.social-icons .footer-lang {
+/* Copia en el footer: esquina inferior izquierda, justo encima de "contáctame".
+   Va dentro de .footer-cta, así aparece y desaparece con él. */
+.footer-cta .footer-lang {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
   display: flex;
   align-items: center;
   gap: 0.35em;
   font-family: 'DM Mono', monospace;
-  font-size: 0.9rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   color: var(--text-invert);
-  padding-left: 2rem;
-  border-left: 1px solid currentColor;
 }
 
-.social-icons .footer-lang a {
+.footer-cta .footer-lang > span,
+.footer-cta .footer-lang a {
+  opacity: 0.45;
+}
+
+.footer-cta .footer-lang a {
+  font-family: inherit;
+  font-weight: normal;
   font-size: inherit;
+  letter-spacing: normal;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
 }
 
-/* Contacto: el texto de arriba del formulario deja libre el hueco del botón de idioma */
-.contact-page .contact-block {
-  padding-right: calc(var(--expand-size) * 5 + 1.5rem);
+.footer-cta .footer-lang a:hover,
+.footer-cta .footer-lang a[aria-current] {
+  opacity: 1;
 }
 
 /* "contact me" (inglés) lleva espacio: que no se parta en dos líneas como no se parte "contáctame" */
@@ -1391,11 +1382,14 @@ body[style*="overflow: hidden"] .lang-switch {
   white-space: nowrap;
 }
 
-.lang-switch {
-  transition: opacity 0.25s ease;
-}
+/* Páginas de proyecto: el título deja libre el hueco del ES / EN y puede bajar a dos líneas */
+@media (min-width: 821px) {
+  .left-text .project-detail h2 {
+    padding-right: 4.5rem;
+  }
 
-.lang-switch.is-covered {
-  opacity: 0;
-  pointer-events: none;
+  .left-text .project-detail h2 .scramble-text {
+    white-space: normal;
+    min-width: 0;
+  }
 }
