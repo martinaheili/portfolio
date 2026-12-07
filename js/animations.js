@@ -6,6 +6,8 @@ const wrapper = document.querySelector('.editable-wrapper')
   - Tamaño mínimo para que no desaparezca ni se dé la vuelta
   - Pausa la animación flotante mientras se arrastra o redimensiona
     (las clases .dragging / .resizing ya existían en el CSS pero no se añadían)
+  - No se puede sacar de la columna izquierda: queda dentro de su contenedor
+    (.contact-left-texts), ni arrastrándola ni agrandándola
 */
 
 function moveTo(target, x, y) {
@@ -23,6 +25,7 @@ interact('.editable-wrapper')
       right: '.tr, .br'
     },
     modifiers: [
+      interact.modifiers.restrictEdges({ outer: 'parent' }),
       interact.modifiers.restrictSize({ min: { width: 60, height: 60 } })
     ],
     listeners: {
@@ -53,6 +56,9 @@ interact('.editable-wrapper')
     }
   })
   .draggable({
+    modifiers: [
+      interact.modifiers.restrictRect({ restriction: 'parent' })
+    ],
     listeners: {
       start(event) {
         event.target.classList.add('dragging')
