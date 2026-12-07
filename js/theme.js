@@ -1,44 +1,39 @@
+// ==========================
+// TEMA CLARO / OSCURO
+// --------------------------
+// 1. Si la persona ya eligió un tema en la web (click en el botón), se usa ese.
+// 2. Si no, se sigue el modo del sistema (claro, oscuro o automático),
+//    y si el sistema cambia mientras la web está abierta, la web cambia también.
+// El tema inicial se aplica en un script del <head> para que no haya parpadeo;
+// aquí se sincroniza el icono y se gestionan los cambios.
+// ==========================
 const toggleBtn = document.querySelector(".theme-toggle");
 const toggleIcon = toggleBtn.querySelector("i");
 const root = document.documentElement;
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
-// Función para establecer tema y guardar preferencia
-function setTheme(theme, save = true) {
+function setTheme(theme) {
   root.setAttribute("data-theme", theme);
-  if (theme === "dark") {
-    toggleIcon.classList.replace("bi-moon", "bi-sun");
-  } else {
-    toggleIcon.classList.replace("bi-sun", "bi-moon");
-  }
-
-  if (save) {
-    localStorage.setItem("user-theme", theme);
-  }
+  toggleIcon.classList.toggle("icon-sun", theme === "dark");
+  toggleIcon.classList.toggle("icon-moon", theme !== "dark");
 }
 
-// Función para detectar hora y aplicar tema automáticamente
-// (siempre llama a setTheme para que el icono quede sincronizado
-// con el tema que ya aplicó el script del <head>)
-function applyThemeByHour() {
-  const hour = new Date().getHours();
-  setTheme(hour >= 19 || hour < 8 ? "dark" : "light", false);
+function systemTheme() {
+  return systemDark.matches ? "dark" : "light";
 }
 
-// Al cargar la página: primero vemos si hay preferencia guardada
-const savedTheme = localStorage.getItem("user-theme");
-if (savedTheme) {
-  setTheme(savedTheme, false); // aplicar la preferencia sin volver a guardar
-} else {
-  applyThemeByHour(); // si no hay preferencia, aplicar según hora
-}
+// Al cargar: preferencia guardada o, si no hay, la del sistema
+setTheme(localStorage.getItem("user-theme") || systemTheme());
 
-// Revisar cada minuto para actualizar automáticamente solo si no hay preferencia
-if (!savedTheme) {
-  setInterval(applyThemeByHour, 60000);
-}
+// Si cambia el modo del sistema (p. ej. automático al anochecer),
+// seguirlo solo mientras la persona no haya elegido uno en la web
+systemDark.addEventListener("change", () => {
+  if (!localStorage.getItem("user-theme")) setTheme(systemTheme());
+});
 
-// Toggle manual
+// Click: cambia el tema y lo guarda como preferencia
 toggleBtn.addEventListener("click", () => {
-  const isDark = root.getAttribute("data-theme") === "dark";
-  setTheme(isDark ? "light" : "dark"); // aquí sí se guarda en localStorage
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  setTheme(next);
+  localStorage.setItem("user-theme", next);
 });

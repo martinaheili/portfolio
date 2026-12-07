@@ -1,282 +1,163 @@
-if (!document.body.classList.contains("contact-page")) {
-  throw new Error("Clock cursor loaded outside contact page");
-}
+// ==========================
+// RELOJ-CURSOR (página de contacto)
+// Versión con <canvas> nativo: replica el comportamiento que tenía con p5.js
+// (mismos tamaños, colores, retardos y animación) sin cargar la librería.
+// ==========================
+(() => {
+  if (!document.body.classList.contains("contact-page")) return;
 
+  const TWO_PI = Math.PI * 2;
+  const HALF_PI = Math.PI / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
 
-let clock;
-let targetPos = { x: 0, y: 0 };
-let currentPos = { x: 0, y: 0 };
+  const FOLLOW_SPEED = 0.18;
+  const SCALE_SPEED = 0.15;
+  const HOVER_SCALE = 1.5;
+  const NUMBER_LERP = 0.38;
+  const HAND_LERP = 0.18;
+  const HAND_COLOR = "rgb(255, 117, 24)";
 
-let targetScale = 1;
-let currentScale = 1;
+  /* ---------- CANVAS (pantalla completa, por encima de todo, sin capturar clics) ---------- */
+  const canvas = document.createElement("canvas");
+  // pointer-events inline: el CSS lo usa para ocultar este canvas en móvil
+  canvas.style.cssText =
+    "pointer-events: none; position: absolute; left: 0px; top: 0px; z-index: 9999;";
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
 
-const FOLLOW_SPEED = 0.18;
-const SCALE_SPEED = 0.15;
-const HOVER_SCALE = 1.5;
+  let width = 0;
+  let height = 0;
 
-/* ---------- CLOCK CLASS ---------- */
-class Clock {
-  constructor(settings) {
-    Object.assign(this, {
-      radius: this.getResponsiveRadius(),
-      globalPosition: { x: 0, y: 0 },
-      ...settings
-    });
-
-    this.numItems = 12;
-    this.slice = TWO_PI / this.numItems;
-
-    this.numberStates = Array.from({ length: 12 }, () => ({
-      x: this.globalPosition.x,
-      y: this.globalPosition.y
-    }));
-
-    this.handStates = [
-      { x: this.globalPosition.x, y: this.globalPosition.y },
-      { x: this.globalPosition.x, y: this.globalPosition.y },
-      { x: this.globalPosition.x, y: this.globalPosition.y }
-    ];
-
-    this.NUMBER_LERP = 0.38;
-    this.HAND_LERP = 0.18;
-  }
-
-  /* ---------- RESPONSIVE SIZE ---------- */
-  getResponsiveRadius() {
+  function getResponsiveRadius() {
     const w = window.innerWidth;
-
-    if (w >= 2561 && w <= 3840) {
-      return 65; // 4K
-    }
-
-    if (w >= 1921 && w <= 2560) {
-      return 55; // 2K / ultrawide
-    }
-
+    if (w >= 2561 && w <= 3840) return 65; // 4K
+    if (w >= 1921 && w <= 2560) return 55; // 2K / ultrawide
     return 40; // estándar
   }
 
-  update(position, scale) {
-    this.globalPosition = position;
-    this.scale = scale;
-    this.updateInternalMotion();
+  let radius = getResponsiveRadius();
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    radius = getResponsiveRadius();
   }
 
-  updateInternalMotion() {
-    const { x, y } = this.globalPosition;
+  resize();
+  window.addEventListener("resize", resize);
 
-    this.numberStates.forEach((n, i) => {
-      const targetX = i === 0 ? x : this.numberStates[i - 1].x;
-      const targetY = i === 0 ? y : this.numberStates[i - 1].y;
+  /* ---------- ESTADO ---------- */
+  const targetPos = { x: width / 2, y: height / 2 };
+  const currentPos = { x: width / 2, y: height / 2 };
+  let targetScale = 1;
+  let currentScale = 1;
 
-      n.x = lerp(n.x, targetX, this.NUMBER_LERP);
-      n.y = lerp(n.y, targetY, this.NUMBER_LERP);
-    });
+  const numberStates = Array.from({ length: 12 }, () => ({ ...currentPos }));
+  const handStates = Array.from({ length: 3 }, () => ({ ...currentPos }));
 
-    this.handStates.forEach((h) => {
-      h.x = lerp(h.x, x, this.HAND_LERP);
-      h.y = lerp(h.y, y, this.HAND_LERP);
-    });
+  /* ---------- RATÓN ---------- */
+  // Igual que mouseMoved() de p5: solo se mueve sin botones pulsados
+  window.addEventListener("mousemove", (e) => {
+    if (e.buttons !== 0) return;
+    targetPos.x = e.clientX;
+    targetPos.y = e.clientY;
+  });
+
+  document.querySelectorAll("a, button, .nav-link, .project-link").forEach((el) => {
+    el.addEventListener("mouseenter", () => { targetScale = HOVER_SCALE; });
+    el.addEventListener("mouseleave", () => { targetScale = 1; });
+  });
+
+  /* ---------- DIBUJO ---------- */
+  function strokeColor() {
+    return document.documentElement.getAttribute("data-theme") === "dark"
+      ? "rgb(255, 255, 255)"
+      : "rgb(0, 0, 0)";
   }
 
-  draw() {
-    push();
-
-    const { x, y } = this.globalPosition;
-    translate(x, y);
-    scale(this.scale);
-    translate(-x, -y);
-
-    this.drawClock();
-
-    pop();
+  function drawHand(length, weight, x, y, angle) {
+    ctx.strokeStyle = HAND_COLOR;
+    ctx.lineWidth = weight;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + Math.cos(angle) * length, y + Math.sin(angle) * length);
+    ctx.stroke();
   }
 
-  /* ---------- COLOR SEGÚN TEMA ---------- */
-  getStrokeColor() {
-    const theme = document.documentElement.getAttribute("data-theme");
+  function drawNumbers() {
+    const slice = TWO_PI / 12;
+    const offset = HALF_PI - (TWO_PI / 360) * 30;
 
-    return theme === "dark"
-      ? color(255, 255, 255)
-      : color(0, 0, 0);
-  }
+    ctx.fillStyle = strokeColor();
+    ctx.font = `${radius * 0.25}px sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
 
-  drawClock() {
-    const strokeColor = this.getStrokeColor();
-    const handDotColor = color(255, 117, 24);
-
-    this.drawNumbersRing(strokeColor);
-    this.drawClockHands(handDotColor);
-
-    const { x, y } = this.globalPosition;
-
-    fill(handDotColor);
-    noStroke();
-    ellipse(x, y, 8);
-  }
-
-  drawClockHand(length, weight, x, y, angle, handColor) {
-    stroke(handColor);
-    strokeWeight(weight);
-
-    line(
-      x,
-      y,
-      x + cos(angle) * length,
-      y + sin(angle) * length
-    );
-  }
-
-  drawNumbersRing(strokeColor) {
-    const offsetNumbers =
-      HALF_PI - ((TWO_PI / 360) * (360 / 12));
-
-    fill(strokeColor);
-    noStroke();
-    textAlign(CENTER, CENTER);
-
-    textSize(this.radius * 0.25);
-
-    for (let i = 0; i < this.numItems; i++) {
-      const base = this.numberStates[i];
-
-      text(
-        (i % 12) + 1,
-        base.x +
-          Math.cos(this.slice * i - offsetNumbers) *
-            this.radius,
-        base.y +
-          Math.sin(this.slice * i - offsetNumbers) *
-            this.radius
+    for (let i = 0; i < 12; i++) {
+      const base = numberStates[i];
+      ctx.fillText(
+        String(i + 1),
+        base.x + Math.cos(slice * i - offset) * radius,
+        base.y + Math.sin(slice * i - offset) * radius
       );
     }
   }
 
-  drawClockHands(handColor) {
-    const hourAngle =
-      map(hour() % 12 + minute() / 60, 0, 12, 0, TWO_PI) -
-      HALF_PI;
+  function drawHands() {
+    const now = new Date();
+    const h = now.getHours();
+    const m = now.getMinutes();
+    const s = now.getSeconds();
 
-    const minuteAngle =
-      map(minute() + second() / 60, 0, 60, 0, TWO_PI) -
-      HALF_PI;
+    const hourAngle = ((h % 12) + m / 60) / 12 * TWO_PI - HALF_PI;
+    const minuteAngle = (m + s / 60) / 60 * TWO_PI - HALF_PI;
+    const secondAngle = s / 60 * TWO_PI - HALF_PI;
 
-    const secondAngle =
-      map(second(), 0, 60, 0, TWO_PI) -
-      HALF_PI;
-
-    this.drawClockHand(
-      this.radius * 0.5,
-      3,
-      this.handStates[0].x,
-      this.handStates[0].y,
-      hourAngle,
-      handColor
-    );
-
-    this.drawClockHand(
-      this.radius * 0.7,
-      2,
-      this.handStates[1].x,
-      this.handStates[1].y,
-      minuteAngle,
-      handColor
-    );
-
-    this.drawClockHand(
-      this.radius * 0.9,
-      1,
-      this.handStates[2].x,
-      this.handStates[2].y,
-      secondAngle,
-      handColor
-    );
+    drawHand(radius * 0.5, 3, handStates[0].x, handStates[0].y, hourAngle);
+    drawHand(radius * 0.7, 2, handStates[1].x, handStates[1].y, minuteAngle);
+    drawHand(radius * 0.9, 1, handStates[2].x, handStates[2].y, secondAngle);
   }
-}
 
-/* ---------- p5 SETUP ---------- */
-function setup() {
-  const canvas = createCanvas(
-    window.innerWidth,
-    window.innerHeight
-  );
+  function frame() {
+    currentPos.x = lerp(currentPos.x, targetPos.x, FOLLOW_SPEED);
+    currentPos.y = lerp(currentPos.y, targetPos.y, FOLLOW_SPEED);
+    currentScale = lerp(currentScale, targetScale, SCALE_SPEED);
 
-  canvas.style("pointer-events", "none");
-  canvas.position(0, 0);
-  canvas.style("z-index", "9999");
-
-  targetPos = {
-    x: width / 2,
-    y: height / 2
-  };
-
-  currentPos = {
-    x: width / 2,
-    y: height / 2
-  };
-
-  clock = new Clock({
-    globalPosition: currentPos
-  });
-
-  initHoverDetection();
-}
-
-/* ---------- DRAW LOOP ---------- */
-function draw() {
-  clear();
-
-  currentPos.x = lerp(
-    currentPos.x,
-    targetPos.x,
-    FOLLOW_SPEED
-  );
-
-  currentPos.y = lerp(
-    currentPos.y,
-    targetPos.y,
-    FOLLOW_SPEED
-  );
-
-  currentScale = lerp(
-    currentScale,
-    targetScale,
-    SCALE_SPEED
-  );
-
-  clock.update(currentPos, currentScale);
-  clock.draw();
-}
-
-/* ---------- MOUSE ---------- */
-function mouseMoved() {
-  targetPos.x = mouseX;
-  targetPos.y = mouseY;
-}
-
-/* ---------- HOVER DETECTION ---------- */
-function initHoverDetection() {
-  const hoverables = document.querySelectorAll(
-    "a, button, .nav-link, .project-link"
-  );
-
-  hoverables.forEach((el) => {
-    el.addEventListener("mouseenter", () => {
-      targetScale = HOVER_SCALE;
+    // Los números se persiguen en cadena; las agujas siguen al centro
+    numberStates.forEach((n, i) => {
+      const target = i === 0 ? currentPos : numberStates[i - 1];
+      n.x = lerp(n.x, target.x, NUMBER_LERP);
+      n.y = lerp(n.y, target.y, NUMBER_LERP);
+    });
+    handStates.forEach((hs) => {
+      hs.x = lerp(hs.x, currentPos.x, HAND_LERP);
+      hs.y = lerp(hs.y, currentPos.y, HAND_LERP);
     });
 
-    el.addEventListener("mouseleave", () => {
-      targetScale = 1;
-    });
-  });
-}
+    ctx.clearRect(0, 0, width, height);
+    ctx.save();
+    ctx.translate(currentPos.x, currentPos.y);
+    ctx.scale(currentScale, currentScale);
+    ctx.translate(-currentPos.x, -currentPos.y);
 
-/* ---------- RESIZE ---------- */
-function windowResized() {
-  resizeCanvas(
-    window.innerWidth,
-    window.innerHeight
-  );
+    drawNumbers();
+    drawHands();
 
-  clock.radius = clock.getResponsiveRadius();
-}
+    ctx.fillStyle = HAND_COLOR;
+    ctx.beginPath();
+    ctx.arc(currentPos.x, currentPos.y, 4, 0, TWO_PI);
+    ctx.fill();
+
+    ctx.restore();
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();

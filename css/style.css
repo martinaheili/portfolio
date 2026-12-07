@@ -48,8 +48,51 @@
 }
 
 /* ============================= */
+/* ICONOS (Griddy Icons, MIT)    */
+/* Se tiñen con el color del texto y se escalan con font-size, como una fuente de iconos */
+/* ============================= */
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.icon-arrow-left { --icon: url("../media/icons/arrow-left.svg"); }
+.icon-arrow-right { --icon: url("../media/icons/arrow-right.svg"); }
+.icon-chevron-left { --icon: url("../media/icons/chevron-left.svg"); }
+.icon-chevron-right { --icon: url("../media/icons/chevron-right.svg"); }
+.icon-close { --icon: url("../media/icons/close.svg"); }
+.icon-email { --icon: url("../media/icons/email.svg"); }
+.icon-instagram { --icon: url("../media/icons/instagram.svg"); }
+.icon-linkedin { --icon: url("../media/icons/linkedin.svg"); }
+.icon-maximize { --icon: url("../media/icons/maximize.svg"); }
+.icon-moon { --icon: url("../media/icons/moon.svg"); }
+.icon-sun { --icon: url("../media/icons/sun.svg"); }
+
+/* ============================= */
 /* FONT FACE */
 /* ============================= */
+@font-face {
+  font-family: 'DM Mono';
+  src: url('../fonts/dm-mono-400-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'DM Mono';
+  src: url('../fonts/dm-mono-400-latin-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 @font-face {
   font-family: 'TeX Gyre Heros Cn';
   src: url('../fonts/texgyreheroscn-bold.woff2') format('woff2');
@@ -532,6 +575,32 @@ a {
   border: 0;
 }
 
+/* Botón pantalla completa (esquina superior derecha del panel) */
+.project-expand {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2em;
+  height: 2.2em;
+  font-size: 0.9rem;
+  background: var(--nav-bg);
+  color: var(--text-invert);
+  border-radius: 1px;
+  transition: transform 0.2s ease;
+}
+
+.project-expand:hover {
+  transform: scale(1.08);
+}
+
+.project-detail[hidden] .project-expand {
+  display: none;
+}
+
 /* TEXTO DESCRIPTIVO DE PROYECTO */
 .project-detail p:not(.project-tags) {
   font-size: 0.8rem;      /* tamaño base más pequeño */
@@ -921,6 +990,7 @@ a {
   .logo-interactive-wrapper { margin-bottom: 6rem; }
   .scroll-line { font-size: 1.5rem; }
   .proto-link { font-size: 1.2rem; }
+  .project-expand { font-size: 1.5rem; }
   .copyright-note p { font-size: 1rem !important; }
 }
 
@@ -946,6 +1016,7 @@ a {
   .form-image { width: 80px; margin-right: 1.5rem; }
   .form-image .tooltip { font-size: 1rem; padding: 8px 12px; }
   .proto-link { font-size: 1rem; }
+  .project-expand { font-size: 1.2rem; }
   .copyright-note p { font-size: 0.85rem !important; }
 }
 

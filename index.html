@@ -14,19 +14,13 @@
   <script>
     (function () {
       var t = localStorage.getItem("user-theme");
-      if (!t) { var h = new Date().getHours(); t = (h >= 19 || h < 8) ? "dark" : "light"; }
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preload" href="fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <!-- DM Mono desde Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
@@ -324,6 +318,13 @@
         <!-- PROJECT DETAIL — YUME -->
         <section class="project-detail" data-project="yume" hidden>
 
+          <a href="yume.html"
+            class="project-expand"
+            aria-label="Ver proyecto en pantalla completa"
+            title="Ver en pantalla completa">
+            <i class="icon icon-maximize" aria-hidden="true"></i>
+          </a>
+
 
           <h2>
             <a href="yume.html" class="project-title">
@@ -333,10 +334,6 @@
 
           <p class="project-tags">
             UX/UI - Branding - Campaigns - AI
-          </p>
-
-          <p class="project-desc">
-            <a href="yume.html" class="proto-link project-fullscreen">→ Ver en pantalla completa</a>
           </p>
 
           <p class="project-desc">
@@ -383,6 +380,13 @@
         <!-- PROJECT DETAIL (hidden by default) -->
         <section class="project-detail" data-project="permanent-smile" hidden>
 
+          <a href="permanent-smile.html"
+            class="project-expand"
+            aria-label="Ver proyecto en pantalla completa"
+            title="Ver en pantalla completa">
+            <i class="icon icon-maximize" aria-hidden="true"></i>
+          </a>
+
 
           <h2>
             <a href="permanent-smile.html" class="project-title">
@@ -392,10 +396,6 @@
 
           <p class="project-tags">
             Branding — Editorial — Campaigns
-          </p>
-
-          <p class="project-desc">
-            <a href="permanent-smile.html" class="proto-link project-fullscreen">→ Ver en pantalla completa</a>
           </p>
 
           <p class="project-desc">
@@ -433,6 +433,13 @@
         <!-- PROJECT DETAIL — DOSIS -->
         <section class="project-detail" data-project="dosis" hidden>
 
+          <a href="dosis.html"
+            class="project-expand"
+            aria-label="Ver proyecto en pantalla completa"
+            title="Ver en pantalla completa">
+            <i class="icon icon-maximize" aria-hidden="true"></i>
+          </a>
+
 
           <h2>
             <a href="dosis.html" class="project-title">
@@ -442,10 +449,6 @@
 
           <p class="project-tags">
             Editorial — Packaging
-          </p>
-
-          <p class="project-desc">
-            <a href="dosis.html" class="proto-link project-fullscreen">→ Ver en pantalla completa</a>
           </p>
 
           <p class="project-desc">
@@ -511,6 +514,13 @@
         <!-- PROJECT DETAIL — DRIFT -->
         <section class="project-detail" data-project="drift" hidden>
 
+          <a href="drift.html"
+            class="project-expand"
+            aria-label="Ver proyecto en pantalla completa"
+            title="Ver en pantalla completa">
+            <i class="icon icon-maximize" aria-hidden="true"></i>
+          </a>
+
 
           <h2>
             <a href="drift.html" class="project-title">
@@ -520,10 +530,6 @@
 
           <p class="project-tags">
             Branding — Packaging
-          </p>
-
-          <p class="project-desc">
-            <a href="drift.html" class="proto-link project-fullscreen">→ Ver en pantalla completa</a>
           </p>
 
           <p class="project-desc">
@@ -559,6 +565,13 @@
         <!-- PROJECT DETAIL — TRAP -->
         <section class="project-detail" data-project="trap" hidden>
 
+          <a href="trap.html"
+            class="project-expand"
+            aria-label="Ver proyecto en pantalla completa"
+            title="Ver en pantalla completa">
+            <i class="icon icon-maximize" aria-hidden="true"></i>
+          </a>
+
 
           <h2>
             <a href="trap.html" class="project-title">
@@ -568,10 +581,6 @@
 
           <p class="project-tags">
             Branding
-          </p>
-
-          <p class="project-desc">
-            <a href="trap.html" class="proto-link project-fullscreen">→ Ver en pantalla completa</a>
           </p>
 
           <p class="project-desc">
@@ -621,22 +630,22 @@
         <a href="contact.html" class="nav-link"><span>CONTACTO</span></a>
           <!-- Toggle dark / light -->
         <button class="theme-toggle" aria-label="Cambiar tema">
-          <i class="bi bi-moon"></i>
+          <i class="icon icon-moon" aria-hidden="true"></i>
         </button>
       </div>
     </nav>
 
     <div class="social-icons">
       <a href="https://www.instagram.com/by_mrtna/" target="_blank" rel="noopener" aria-label="Instagram">
-        <i class="bi bi-instagram"></i>
+        <i class="icon icon-instagram" aria-hidden="true"></i>
       </a>
 
       <a href="https://www.linkedin.com/in/martinaheili" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <i class="bi bi-linkedin"></i>
+        <i class="icon icon-linkedin" aria-hidden="true"></i>
       </a>
 
       <a href="mailto:martinaheiliz@gmail.com" aria-label="Email">
-        <i class="bi bi-envelope"></i>
+        <i class="icon icon-email" aria-hidden="true"></i>
       </a>
     </div>
 

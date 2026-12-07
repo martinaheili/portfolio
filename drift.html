@@ -14,18 +14,14 @@
   <script>
     (function () {
       var t = localStorage.getItem("user-theme");
-      if (!t) { var h = new Date().getHours(); t = (h >= 19 || h < 8) ? "dark" : "light"; }
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preload" href="fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/style_inverted.css">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
 
     <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="media/favicon.svg">  
@@ -71,13 +67,13 @@
     <!-- BOTONES PROYECTO ANTERIOR / SIGUIENTE -->
     <div class="project-nav">
     <a href="dosis.html" class="scramble-link prev-project">
-        <i class="bi bi-arrow-left"></i>
+        <i class="icon icon-arrow-left" aria-hidden="true"></i>
         <span class="scramble-text">Dosis</span>
     </a>
 
     <a href="trap.html" class="scramble-link next-projectt">
         <span class="scramble-text">BSAS Trap</span>
-        <i class="bi bi-arrow-right"></i>
+        <i class="icon icon-arrow-right" aria-hidden="true"></i>
     </a>
     </div>
   </div>
@@ -118,7 +114,7 @@
         <a href="contact.html" class="nav-link"><span>CONTACTO</span></a>
           <!-- Toggle dark / light -->
         <button class="theme-toggle" aria-label="Cambiar tema">
-          <i class="bi bi-moon"></i>
+          <i class="icon icon-moon" aria-hidden="true"></i>
         </button>
       </div>
     </nav>
@@ -127,10 +123,10 @@
 
 <!-- MODAL VISOR DE IMÁGENES -->
 <div class="image-modal">
-  <span class="close-modal"><i class="bi bi-x-lg"></i></span>
-  <span class="arrow left"><i class="bi bi-chevron-left"></i></span>
+  <span class="close-modal"><i class="icon icon-close" aria-hidden="true"></i></span>
+  <span class="arrow left"><i class="icon icon-chevron-left" aria-hidden="true"></i></span>
   <img src="" alt="Imagen ampliada">
-  <span class="arrow right"><i class="bi bi-chevron-right"></i></span>
+  <span class="arrow right"><i class="icon icon-chevron-right" aria-hidden="true"></i></span>
 </div>
 
   <div class="page-transition-overlay">
