@@ -1251,7 +1251,7 @@ a {
 }
 
 @media (max-width: 480px) {
-  .logo { width: 91vw; }
+  .logo { width: 91vw; top: 2rem; } /* un poco más abajo: deja aire al ES / EN de arriba */
   .fixed-bar .nav-logo { display: none; }
   .fixed-bar .nav-links {
     justify-content: space-between;
