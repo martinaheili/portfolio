@@ -364,6 +364,25 @@ document.querySelectorAll(".project-title .scramble-text").forEach(span => {
 });
 
 // ==========================
+// BOTONES EXPANDIR PROYECTO (FIX)
+// ==========================
+document.querySelectorAll('.project-expand').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const href = btn.getAttribute('href');
+    if (href) window.location.href = href;
+  });
+});
+
+// ==========================
+// ENLACES DE PROTOTIPO EN EL PANEL (mismo arreglo que el botón de expandir:
+// sin esto, el clic llega al panel, que lo cancela y recarga el proyecto)
+// ==========================
+document.querySelectorAll('.project-detail .proto-link').forEach(link => {
+  link.addEventListener('click', e => e.stopPropagation());
+});
+
+// ==========================
 // VOLVER AL CV
 // ==========================
 function showCV() {

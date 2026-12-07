@@ -589,12 +589,15 @@ a {
   font-size: 0.9rem;
   background: var(--nav-bg);
   color: var(--text-invert);
+  border: 1px solid var(--nav-bg);
   border-radius: 1px;
-  transition: transform 0.2s ease;
+  transition: all 0.2s ease;
 }
 
+/* Hover como el resto de botones de la web: se invierte, no se agranda */
 .project-expand:hover {
-  transform: scale(1.08);
+  background: transparent;
+  color: var(--text-main);
 }
 
 .project-detail[hidden] .project-expand {
