@@ -576,6 +576,18 @@ a {
 }
 
 /* Botón pantalla completa (esquina superior derecha del panel) */
+:root { --expand-size: 0.9rem; }
+
+/* Título del panel: puede bajar a dos líneas y deja libre el hueco del botón */
+.column.right .project-detail h2 {
+  padding-right: calc(var(--expand-size) * 2.2 + 0.75rem);
+}
+
+.column.right .project-detail h2 .scramble-text {
+  white-space: normal;
+  min-width: 0;
+}
+
 .project-expand {
   position: absolute;
   top: 1rem;
@@ -586,7 +598,7 @@ a {
   justify-content: center;
   width: 2.2em;
   height: 2.2em;
-  font-size: 0.9rem;
+  font-size: var(--expand-size);
   background: var(--nav-bg);
   color: var(--text-invert);
   border: 1px solid var(--nav-bg);
@@ -691,6 +703,13 @@ a {
   margin-left: auto;     /* empuja hacia la derecha */
 
   border: 1.5px solid var(--line-soft);
+
+  /* El navegador no debe usar el gesto para hacer scroll, seleccionar
+     o arrastrar la imagen: así lo recibe interact.js (clave en móvil) */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 /* imagen ocupa el wrapper */
@@ -740,6 +759,17 @@ a {
   z-index: 10;
 
   opacity: 1; /* siempre visibles */
+}
+
+/* Zona táctil más grande que el cuadradito visible (más fácil de agarrar) */
+.handle::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+@media (pointer: coarse) {
+  .handle::after { inset: -16px; }
 }
 
 /* posiciones */
@@ -993,7 +1023,7 @@ a {
   .logo-interactive-wrapper { margin-bottom: 6rem; }
   .scroll-line { font-size: 1.5rem; }
   .proto-link { font-size: 1.2rem; }
-  .project-expand { font-size: 1.5rem; }
+  :root { --expand-size: 1.5rem; }
   .copyright-note p { font-size: 1rem !important; }
 }
 
@@ -1019,7 +1049,7 @@ a {
   .form-image { width: 80px; margin-right: 1.5rem; }
   .form-image .tooltip { font-size: 1rem; padding: 8px 12px; }
   .proto-link { font-size: 1rem; }
-  .project-expand { font-size: 1.2rem; }
+  :root { --expand-size: 1.2rem; }
   .copyright-note p { font-size: 0.85rem !important; }
 }
 

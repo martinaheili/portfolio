@@ -1,87 +1,73 @@
 const wrapper = document.querySelector('.editable-wrapper')
-const image = wrapper.querySelector('.editable-photo')
 
 /*
-sync inicial seguro
-usa tamaño visible actual (no tamaño natural)
+  FOTO EDITABLE TIPO FIGMA (interact.js)
+  - Mantiene la proporción al redimensionar (antes la foto se deformaba)
+  - Tamaño mínimo para que no desaparezca ni se dé la vuelta
+  - Pausa la animación flotante mientras se arrastra o redimensiona
+    (las clases .dragging / .resizing ya existían en el CSS pero no se añadían)
+  - La altura la da la propia imagen (height: auto), no un valor fijo en px
 */
 
-window.addEventListener('load', () => {
+function moveTo(target, x, y) {
+  target.style.transform = `translate(${x}px, ${y}px)`
+  target.setAttribute('data-x', x)
+  target.setAttribute('data-y', y)
+}
 
-  wrapper.style.height = image.offsetHeight + 'px'
+interact('.editable-wrapper')
+  .resizable({
+    edges: {
+      top: '.tl, .tr',
+      left: '.tl, .bl',
+      bottom: '.bl, .br',
+      right: '.tr, .br'
+    },
+    modifiers: [
+      interact.modifiers.aspectRatio({ ratio: 'preserve' }),
+      interact.modifiers.restrictSize({ min: { width: 60, height: 60 } })
+    ],
+    listeners: {
+      start(event) {
+        event.target.classList.add('resizing')
+      },
+      move(event) {
+        const target = event.target
+        let x = parseFloat(target.getAttribute('data-x')) || 0
+        let y = parseFloat(target.getAttribute('data-y')) || 0
 
-})
+        // La foto está alineada a la derecha (margin-left: auto), así que al
+        // cambiar el ancho el navegador la desplaza. Se mide antes y después
+        // y se compensa, para que se mueva solo el borde del que se tira.
+        const before = target.getBoundingClientRect()
+        target.style.width = event.rect.width + 'px'
+        const after = target.getBoundingClientRect()
 
-/*
-resize
-*/
-
-interact('.editable-wrapper').resizable({
-
-  edges: {
-    top: '.tl, .tr',
-    left: '.tl, .bl',
-    bottom: '.bl, .br',
-    right: '.tr, .br'
-  },
-
-  listeners: {
-
-    move(event) {
-
-      let target = event.target
-      let image = target.querySelector('.editable-photo')
-
-      let x = parseFloat(target.getAttribute('data-x')) || 0
-      let y = parseFloat(target.getAttribute('data-y')) || 0
-
-      target.style.width = event.rect.width + 'px'
-      target.style.height = event.rect.height + 'px'
-
-      image.style.width = "100%"
-      image.style.height = "100%"
-
-      x += event.deltaRect.left
-      y += event.deltaRect.top
-
-      target.style.transform =
-        `translate(${x}px, ${y}px)`
-
-      target.setAttribute('data-x', x)
-      target.setAttribute('data-y', y)
-
+        x += before.left + event.deltaRect.left - after.left
+        y += before.top + event.deltaRect.top - after.top
+        moveTo(target, x, y)
+      },
+      end(event) {
+        event.target.classList.remove('resizing')
+      }
     }
-
-  }
-
-})
-
-/*
-drag tipo figma
-*/
-
-interact('.editable-wrapper').draggable({
-
-  listeners: {
-
-    move(event) {
-
-      let target = event.target
-
-      let x = (parseFloat(target.getAttribute('data-x')) || 0) + event.dx
-      let y = (parseFloat(target.getAttribute('data-y')) || 0) + event.dy
-
-      target.style.transform =
-        `translate(${x}px, ${y}px)`
-
-      target.setAttribute('data-x', x)
-      target.setAttribute('data-y', y)
-
+  })
+  .draggable({
+    listeners: {
+      start(event) {
+        event.target.classList.add('dragging')
+      },
+      move(event) {
+        const target = event.target
+        const x = (parseFloat(target.getAttribute('data-x')) || 0) + event.dx
+        const y = (parseFloat(target.getAttribute('data-y')) || 0) + event.dy
+        moveTo(target, x, y)
+      },
+      end(event) {
+        event.target.classList.remove('dragging')
+      }
     }
-
-  }
-
-})
+  })
 
 
 

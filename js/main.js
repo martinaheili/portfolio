@@ -365,8 +365,10 @@ document.querySelectorAll(".project-title .scramble-text").forEach(span => {
     interval = setInterval(() => {
       span.innerText = original
         .split("")
-        .map((_, idx) =>
-          idx < i ? original[idx] : letters[Math.floor(Math.random() * letters.length)]
+        .map((ch, idx) =>
+          // los espacios se mantienen: así, si el título ocupa dos líneas,
+          // el salto no cambia de sitio durante la animación
+          idx < i || ch === " " ? original[idx] : letters[Math.floor(Math.random() * letters.length)]
         )
         .join("");
 
